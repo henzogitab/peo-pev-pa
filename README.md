@@ -1,0 +1,67 @@
+# Anzianità, performance e titoli nelle PEO dei Ministeri italiani
+
+Dataset e codice per misurare il **peso reale dell'anzianità di servizio** nelle progressioni economiche orizzontali (PEO, differenziali stipendiali) dell'**Area Funzionari** di **15 Ministeri** italiani. Per ogni Ministero è considerata l'ultima annualità disponibile (2023-2026).
+
+> **English summary.** A comparative dataset on the scoring rules of within-grade pay progressions (PEO) for the *Funzionari* grade in 15 Italian ministries. The data show how two mechanisms reduce the other criteria to the seniority component. Performance appraisals cluster at the top: 88-100% of staff fall in the band that earns full or near-full points in 9 of the 10 ministries where published ratings can be matched to the call's bands. Much of the education score is absorbed by the entry-level degree. As a result, the effective weight of seniority (*Tenure Power Index*) rises from 26-40% on paper to 68-95%. Data in `data/` (CSV, UTF-8), R code in `R/`, codebook in `docs/codebook.md`. Data: CC BY 4.0; code: MIT.
+
+## Stato del repository
+
+- **v1.0 (questa versione):** progressioni economiche orizzontali (PEO) dell'Area Funzionari, 15 Ministeri.
+- **In preparazione (v2.0):** PEO delle Aree Operatori e Assistenti e progressioni verticali tra le aree (PEV), dopo la verifica sui testi degli atti.
+
+## Domande di ricerca
+
+1. **Quanto pesa davvero l'anzianità?** Il CCNL fissa un tetto del 40% all'esperienza professionale. Il peso reale si stima con il *Tenure Power Index* (TPI): si correggono i pesi dei bandi per (a) la compressione empirica delle valutazioni della performance e (b) la quota dei titoli assorbita dalla laurea triennale, titolo d'accesso all'area.
+2. **Quali titoli oltre la triennale vengono premiati, e con quale intensità?** Lo mostra una rete bipartita pesata Ministeri-titoli.
+
+## Contenuto
+
+```
+data/
+  peo_procedure.csv        15 righe: pesi dei bandi, punti di triennale e magistrale, punti contendibili
+  peo_titoli_archi.csv     archi Ministero -> categoria di titolo, con premio normalizzato su base 100
+  categorie_titoli.csv     categorie canoniche di titolo
+  perf_distribuzioni.csv   distribuzioni aggregate delle valutazioni individuali
+  perf_sintesi.csv         quota di personale nella fascia alta, per coorte
+  perf_incrocio_bandi.csv  fasce osservate tradotte nei punti che il bando assegna
+R/analisi.R                TPI e rete (tidyverse, igraph, ggraph): produce le figure
+scripts/00_build_dataset.py  ricostruzione dei CSV (richiede il foglio di lavoro non pubblicato)
+figure/                    figure prodotte da R/analisi.R
+sources/                   estremi degli atti usati (tipo, numero o protocollo, data)
+docs/codebook.md           descrizione delle variabili e delle regole di costruzione
+docs/verifica_fonti.md     controlli svolti sulle fonti
+```
+
+## Come riprodurre le analisi
+
+```r
+# dalla cartella principale del repository
+install.packages(c("tidyverse", "igraph", "ggraph", "ggrepel"))
+source("R/analisi.R")
+```
+
+I CSV sono in UTF-8 e hanno l'intestazione alla prima riga.
+
+## Regole principali
+
+- **Perimetro:** solo PEO dell'Area Funzionari. Le sottostrutture con griglia identica sono unificate: Agricoltura/ICQRF e Difesa/Agenzia Industrie Difesa.
+- **Base ordinaria:** somma di performance, esperienza, titoli e altri criteri ordinari. È esclusa la maggiorazione per mancata progressione da oltre sei anni.
+- **Titoli contendibili:** la laurea triennale è il titolo d'accesso e vale come zero. Sono contendibili tutti i punti dei titoli superiori o ulteriori. La formazione MAECI è considerata sterilizzata: la sua soglia massima (30 ore) sta sotto l'obbligo di 40 ore annue fissato dalla direttiva del Ministro per la PA del 14 gennaio 2025.
+- **TPI:** `esperienza / (esperienza + punti titolo contendibili + altri criteri ordinari)`. La performance esce dal denominatore perché la quasi totalità del personale ottiene il massimo dei punti o un valore molto vicino (vedi `perf_incrocio_bandi.csv`).
+
+## Limiti
+
+- Per Giustizia, Infrastrutture e trasporti e Cultura i valori derivano da dossier di lavoro e non da un nuovo riscontro sul testo dell'atto (il PDF del MIC è un'immagine senza testo).
+- Distribuzioni della performance disponibili per 11 Ministeri su 15. Le misure non sono omogenee: punteggi, giudizi, fasce di merito, percettori di premi. Il MASAF ha solo il dato 2020; per il MIT la conversione dalla scala su 100 a quella su 25 è un'ipotesi; per il Lavoro le fasce non sono convertibili nella scala del bando.
+- I dati sono annuali, mentre i bandi usano la media di tre anni: l'incrocio è quindi una stima prudente della compressione.
+- Anche l'esperienza ha un massimo che non tutti raggiungono: il TPI misura il peso relativo dei criteri, non il punteggio dei singoli candidati.
+
+Segnalazioni e correzioni: aprire una *issue*.
+
+## Citazione
+
+Vedi `CITATION.cff` (pulsante «Cite this repository» su GitHub). Per citare una versione specifica usare il DOI Zenodo della release: [DOI da inserire dopo la prima release].
+
+## Licenze
+
+Dati, fonti e figure: [CC BY 4.0](LICENSE-DATA.md). Codice: [MIT](LICENSE).

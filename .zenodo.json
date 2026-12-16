@@ -1,0 +1,11 @@
+{
+  "title": "Anzianità, performance e titoli nelle progressioni economiche orizzontali dei Ministeri italiani (Area Funzionari)",
+  "upload_type": "dataset",
+  "description": "Dataset comparato sui criteri delle progressioni economiche orizzontali (PEO) dell'Area Funzionari in 15 Ministeri italiani, con distribuzioni aggregate delle valutazioni della performance e codice R per il Tenure Power Index e la rete bipartita Ministeri-titoli.",
+  "creators": [
+    {"name": "Ramella, Enzo", "orcid": "0009-0001-7912-0851"}
+  ],
+  "license": "cc-by-4.0",
+  "language": "ita",
+  "keywords": ["pubblico impiego", "progressioni economiche", "performance", "anzianità", "public administration", "Italy"]
+}

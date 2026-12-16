@@ -1,0 +1,16 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+# Python
+__pycache__/
+*.pyc
+.venv/
+# sistema
+.DS_Store
+Thumbs.db
+# documenti originali: non si ridistribuiscono, si linkano in sources/
+*.pdf
+*.docx
+*.xlsx
