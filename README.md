@@ -1,5 +1,7 @@
 # Anzianità, performance e titoli nelle PEO dei Ministeri italiani
 
+[![DOI](https://zenodo.org/badge/github/1499523294.svg)](https://doi.org/10.5281/zenodo.25304387)
+
 Dataset e codice per misurare il **peso reale dell'anzianità di servizio** nelle progressioni economiche orizzontali (PEO, differenziali stipendiali) dell'**Area Funzionari** di **15 Ministeri** italiani. Per ogni Ministero è considerata l'ultima annualità disponibile (2023-2026).
 
 > **English summary.** A comparative dataset on the scoring rules of within-grade pay progressions (PEO) for the *Funzionari* grade in 15 Italian ministries. The data show how two mechanisms reduce the other criteria to the seniority component. Performance appraisals cluster at the top: 88-100% of staff fall in the band that earns full or near-full points in 9 of the 10 ministries where published ratings can be matched to the call's bands. Much of the education score is absorbed by the entry-level degree. As a result, the effective weight of seniority (*Tenure Power Index*) rises from 26-40% on paper to 68-95%. Data in `data/` (CSV, UTF-8), R code in `R/`, codebook in `docs/codebook.md`. Data: CC BY 4.0; code: MIT.
@@ -60,7 +62,7 @@ Segnalazioni e correzioni: aprire una *issue*.
 
 ## Citazione
 
-Vedi `CITATION.cff` (pulsante «Cite this repository» su GitHub). Per citare una versione specifica usare il DOI Zenodo della release: [DOI da inserire dopo la prima release].
+Vedi `CITATION.cff` (pulsante «Cite this repository» su GitHub). DOI Zenodo (tutte le versioni): [10.5281/zenodo.25304387](https://doi.org/10.5281/zenodo.25304387). Per citare una versione specifica, ad esempio in un articolo, usare il DOI della singola versione indicato nella pagina Zenodo.
 
 ## Licenze
 
