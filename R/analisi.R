@@ -71,11 +71,11 @@ g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine)
   geom_point(aes(colour = step), size = 3.4) +
   geom_text(data = tpi, aes(x = step3_tpi, y = factor(ministry_label, levels = ordine),
                             label = sprintf("%.0f%%", step3_tpi)),
-            inherit.aes = FALSE, nudge_x = 3.2, size = 3.2, colour = "#d1495b") +
+            inherit.aes = FALSE, nudge_x = 2.4, hjust = 0, size = 3.2, colour = "#d1495b") +
   annotate("text", x = 40.8, y = 15.6, label = "tetto CCNL all'esperienza (40%)",
            hjust = 0, vjust = 0, size = 3.2, colour = "grey30") +
   scale_colour_manual(values = c("#9aa5b1", "#d1495b"), name = NULL) +
-  scale_x_continuous(limits = c(20, 102), breaks = seq(20, 100, 20), labels = \(x) paste0(x, "%")) +
+  scale_x_continuous(limits = c(20, 107), breaks = seq(20, 100, 20), labels = \(x) paste0(x, "%")) +
   coord_cartesian(clip = "off") +
   labs(title = "Peso dell'anzianità: quello scritto nel bando e quello reale",
        x = "Quota dell'esperienza sui punti che discriminano davvero", y = NULL) +
@@ -86,15 +86,15 @@ ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = 
 comp <- tpi |>
   transmute(ministry_label,
             `Performance (sterilizzata)` = perf_max,
-            `Titoli sterilizzati (triennale; formazione obbligatoria MAECI)` = bachelor_pts + sterilized_extra_pts,
-            `Titoli contendibili (C_PEO)` = c_peo,
+            `Titoli sterilizzati (triennale, formazione MAECI)` = bachelor_pts + sterilized_extra_pts,
+            `Titoli contendibili` = c_peo,
             `Altri criteri ordinari` = other_ordinary_max,
             Esperienza = exp_max,
             base_ordinaria) |>
   pivot_longer(-c(ministry_label, base_ordinaria), names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / base_ordinaria,
-         componente = factor(componente, levels = c("Performance (sterilizzata)", "Titoli sterilizzati (triennale; formazione obbligatoria MAECI)",
-                                                    "Altri criteri ordinari", "Titoli contendibili (C_PEO)", "Esperienza")))
+         componente = factor(componente, levels = c("Performance (sterilizzata)", "Titoli sterilizzati (triennale, formazione MAECI)",
+                                                    "Altri criteri ordinari", "Titoli contendibili", "Esperienza")))
 g2 <- ggplot(comp, aes(x = quota, y = factor(ministry_label, levels = ordine), fill = componente)) +
   geom_col(width = 0.75) +
   scale_fill_manual(values = c("#d9d9d9", "#bdbdbd", "#a1d99b", "#4c78a8", "#d1495b"), name = NULL) +
@@ -237,3 +237,19 @@ g4 <- ggraph(rete, layout = "manual", x = lay$x, y = lay$y) +
 ggsave("figure/04_rete_bipartita.png", g4, width = 11, height = 8.5, dpi = 300, bg = "white")
 
 cat("Fatto: figure salvate in figure/\n")
+
+# -----------------------------------------------------------------------------
+# 3. Versioni delle figure per le slide: senza titolo (lo porta la slide)
+#    e in formato più piccolo, così testi ed etichette risultano più grandi
+# -----------------------------------------------------------------------------
+senza_titolo <- theme(plot.title = element_blank(), plot.subtitle = element_blank())
+ggsave("figure/slide_01_tpi.png", g1 + senza_titolo + labs(x = NULL) + theme(text = element_text(size = 14)),
+       width = 7.4, height = 5.6, dpi = 300, bg = "white")
+ggsave("figure/slide_02_composizione.png", g2 + senza_titolo + theme(text = element_text(size = 13)) +
+         guides(fill = guide_legend(ncol = 2)),
+       width = 7.8, height = 5.9, dpi = 300, bg = "white")
+ggsave("figure/slide_03_performance.png", g3 + senza_titolo + theme(text = element_text(size = 13),
+         plot.margin = margin(5, 22, 5, 5)),
+       width = 7.4, height = 5.7, dpi = 300, bg = "white")
+ggsave("figure/slide_04_rete.png", g4 + senza_titolo, width = 10.4, height = 8, dpi = 300, bg = "white")
+cat("Figure per le slide salvate\n")
