@@ -1,0 +1,4 @@
+metodo,n_comunita,modularita
+Louvain,1,0
+Fast_greedy,2,-0.009
+Walktrap,1,0

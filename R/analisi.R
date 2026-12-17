@@ -61,25 +61,18 @@ tpi_long <- tpi |>
 ordine <- tpi |> arrange(step3_tpi) |> pull(ministry_label)
 
 # Figura 1: dal peso nominale al peso reale dell'anzianita'
+# geom_line con group unisce i due punti dello stesso Ministero
 g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine))) +
-  geom_vline(xintercept = 40, linetype = "dashed", colour = "grey40") +
-  geom_segment(data = tpi, aes(x = step1_nom, xend = step3_tpi,
-                               y = factor(ministry_label, levels = ordine),
-                               yend = factor(ministry_label, levels = ordine)),
-               inherit.aes = FALSE, colour = "grey75", linewidth = 1.2,
-               arrow = arrow(length = unit(0.12, "cm"), type = "closed")) +
+  geom_line(aes(group = ministry_label), colour = "grey75", linewidth = 1.2) +
   geom_point(aes(colour = step), size = 3.4) +
   geom_text(data = tpi, aes(x = step3_tpi, y = factor(ministry_label, levels = ordine),
-                            label = sprintf("%.0f%%", step3_tpi)),
+                            label = paste0(round(step3_tpi), "%")),
             inherit.aes = FALSE, nudge_x = 2.4, hjust = 0, size = 3.2, colour = "#d1495b") +
-  annotate("text", x = 40.8, y = 15.6, label = "tetto CCNL all'esperienza (40%)",
-           hjust = 0, vjust = 0, size = 3.2, colour = "grey30") +
   scale_colour_manual(values = c("#9aa5b1", "#d1495b"), name = NULL) +
   scale_x_continuous(limits = c(20, 107), breaks = seq(20, 100, 20), labels = \(x) paste0(x, "%")) +
-  coord_cartesian(clip = "off") +
-  labs(title = "Peso dell'anzianità: quello scritto nel bando e quello reale",
+  labs(title = "Peso dell'anzianit\u00e0: quello scritto nel bando e quello reale",
        x = "Quota dell'esperienza sui punti che discriminano davvero", y = NULL) +
-  theme(legend.position = "top", plot.margin = margin(15, 10, 5, 5))
+  theme(legend.position = "top")
 ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = "white")
 
 # Figura 2: composizione della base ordinaria (perché il TPI sale)
@@ -101,7 +94,7 @@ g2 <- ggplot(comp, aes(x = quota, y = factor(ministry_label, levels = ordine), f
   scale_x_continuous(labels = \(x) paste0(x, "%"), expand = expansion(mult = c(0, 0.02))) +
   labs(title = "Composizione della base ordinaria (base 100)",
        subtitle = "In grigio le componenti che di fatto non discriminano", x = NULL, y = NULL) +
-  theme(legend.position = "bottom") + guides(fill = guide_legend(nrow = 2))
+  theme(legend.position = "bottom", legend.direction = "vertical")
 ggsave("figure/02_composizione_base.png", g2, width = 8, height = 6, dpi = 300, bg = "white")
 
 # Figura 3: distribuzioni reali delle valutazioni x scaglioni dei bandi
@@ -137,7 +130,6 @@ write_csv(inc_sint, "figure/performance_incrocio_sintesi.csv")
 g3 <- ggplot(inc_sint, aes(x = quota, y = reorder(ministry_label, quota), fill = classe)) +
   geom_col(width = 0.7) +
   geom_text(aes(label = etichetta), x = 2, hjust = 0, colour = "white", size = 3.3, fontface = "bold") +
-  geom_vline(xintercept = 99, linetype = "dotted", colour = "grey30") +
   scale_fill_manual(values = c("#1b4f72", "#4c78a8", "#9ecae1", "#bdbdbd"), name = "Punti del bando per quella fascia", drop = FALSE) +
   scale_x_continuous(limits = c(0, 100), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
   labs(title = "Quasi tutti nella fascia che vale il massimo (o quasi) dei punti",
@@ -178,65 +170,60 @@ write_csv(metriche_titoli, "figure/metriche_titoli.csv")
 n_min <- sum(!V(rete)$type); n_tit <- sum(V(rete)$type)
 cat("Densit\u00e0 bipartita:", round(ecount(rete) / (n_min * n_tit), 3), "\n")
 
-# Figura 4: grafo bipartito con layout radiale "nucleo-periferia".
-# I Ministeri stanno su un anello esterno (ordinati per somiglianza dei profili di titoli,
-# clustering gerarchico); ogni titolo e' collocato nella media pesata delle direzioni dei
-# Ministeri che lo premiano e a una distanza dal centro decrescente con il grado:
-# i titoli riconosciuti ovunque finiscono al centro (nucleo), quelli esclusivi accanto
-# al loro unico Ministero (periferia). Evita sia la "palla di pelo" sia le colonne parallele.
-inc_mat <- as_incidence_matrix(rete, attr = "weight")            # Ministeri x titoli
-ord_min <- rownames(inc_mat)[hclust(dist(inc_mat))$order]
-theta   <- setNames(2 * pi * (seq_along(ord_min) - 1) / length(ord_min), ord_min)
-pos_min <- tibble(name = ord_min, x = cos(theta), y = sin(theta))
-pos_tit <- archi |>
-  group_by(name = category_code) |>
-  summarise(cx = sum(weight_norm100 * cos(theta[ministry_code])) / sum(weight_norm100),
-            cy = sum(weight_norm100 * sin(theta[ministry_code])) / sum(weight_norm100),
-            grado = n(), .groups = "drop") |>
-  mutate(ang = atan2(cy, cx),
-         r   = 0.12 + 0.68 * (15 - grado) / 14,                        # grado 15 -> centro
-         x   = r * cos(ang), y = r * sin(ang))
-# piccola separazione dei titoli del nucleo (stesso grado, direzioni quasi uguali)
-pos_tit <- pos_tit |> arrange(desc(grado), ang) |>
-  mutate(k = row_number(), x = if_else(grado >= 13, 0.22 * cos(2 * pi * k / 7), x),
-         y = if_else(grado >= 13, 0.22 * sin(2 * pi * k / 7), y),
-         x = if_else(grado == 15, 0, x), y = if_else(grado == 15, 0, y))
-# evita sovrapposizioni residue tra titoli fuori dal nucleo (rotazione di 0,3 rad)
-for (i in seq_len(nrow(pos_tit))) for (j in seq_len(nrow(pos_tit))) {
-  if (i < j && pos_tit$grado[j] < 13 &&
-      sqrt((pos_tit$x[i] - pos_tit$x[j])^2 + (pos_tit$y[i] - pos_tit$y[j])^2) < 0.12) {
-    a <- atan2(pos_tit$y[j], pos_tit$x[j]) + 0.3; rr <- sqrt(pos_tit$x[j]^2 + pos_tit$y[j]^2)
-    pos_tit$x[j] <- rr * cos(a); pos_tit$y[j] <- rr * sin(a)
-  }
-}
-lay <- tibble(name = V(rete)$name) |>
-  left_join(bind_rows(pos_min, pos_tit |> select(name, x, y)), by = "name")
+# Figura 4: grafo bipartito con layout Kamada-Kawai (lezione 20).
+# Copia per il disegno: il peso diventa l'attributo "premio", cosi' il layout "kk"
+# non lo usa come distanza e tratta la rete come non pesata.
+rete_plot <- rete
+E(rete_plot)$premio <- E(rete)$weight
+rete_plot <- delete_edge_attr(rete_plot, "weight")
+V(rete_plot)$premio_medio <- if_else(V(rete)$type, V(rete)$strength / V(rete)$degree, NA)
+V(rete_plot)$etichetta <- if_else(V(rete)$type, str_wrap(V(rete)$label, 20), V(rete)$name)
 
-V(rete)$premio_medio <- ifelse(V(rete)$type, V(rete)$strength / V(rete)$degree, NA)
-V(rete)$etichetta <- ifelse(V(rete)$type, str_wrap(V(rete)$label, 20), V(rete)$name)
-g4 <- ggraph(rete, layout = "manual", x = lay$x, y = lay$y) +
-  geom_edge_link(aes(edge_alpha = weight), edge_colour = "grey30", edge_width = 0.35) +
-  geom_node_point(data = \(d) filter(d, type), aes(size = degree, fill = premio_medio),
-                  shape = 21, colour = "white", stroke = 0.7) +
-  geom_node_label(data = \(d) filter(d, !type), aes(label = etichetta),
-                  fill = "#d1495b", colour = "white", size = 3, fontface = "bold",
-                  label.size = 0, label.padding = unit(0.3, "lines")) +
-  geom_node_label(data = \(d) filter(d, type), aes(label = etichetta),
-                  repel = TRUE, size = 2.7, lineheight = 0.85, colour = "grey10",
-                  fill = scales::alpha("white", 0.85), label.size = 0,
-                  box.padding = 0.35, point.padding = 0.6, max.overlaps = 50, seed = 91) +
-  scale_edge_alpha(range = c(0.08, 0.8), name = "Premio marginale\n(punti su base 100)") +
-  scale_size(range = c(2.5, 11), breaks = c(1, 5, 10, 15), name = "Ministeri che\nriconoscono il titolo") +
-  guides(size = guide_legend(override.aes = list(fill = "#4c78a8"))) +
-  scale_fill_gradient(low = "#c6dbef", high = "#08306b", name = "Premio medio\n(punti su base 100)") +
-  coord_fixed(clip = "off") +
-  labs(title = "Quali titoli oltre la triennale vengono premiati, e quanto",
-       subtitle = "Al centro i titoli riconosciuti quasi ovunque, ai margini quelli premiati da un solo Ministero") +
-  theme_graph(base_family = "sans") +
-  theme(legend.position = "right")
-ggsave("figure/04_rete_bipartita.png", g4, width = 11, height = 8.5, dpi = 300, bg = "white")
+set.seed(42)
+g4 <- ggraph(rete_plot, layout = "kk") +
+  geom_edge_link(aes(width = premio), color = "#A8B5C2", alpha = 0.45) +
+  geom_node_point(aes(size = degree, color = premio_medio, shape = tipo)) +
+  geom_node_text(aes(label = etichetta), repel = TRUE, size = 3, lineheight = 0.85) +
+  scale_edge_width_continuous(range = c(0.15, 1.5), name = "Premio marginale\n(punti su base 100)") +
+  scale_size_continuous(range = c(3, 10), name = "Grado") +
+  scale_color_gradient(low = "#A6CBDD", high = "#124669", na.value = "#BC562E",
+                       name = "Premio medio\n(punti su base 100)") +
+  labs(title = "Ministeri (cerchi) e titoli contendibili (triangoli)") +
+  theme_graph(base_family = "sans")
+ggsave("figure/04_rete_bipartita.png", g4, width = 11, height = 8, dpi = 300, bg = "white")
 
-cat("Fatto: figure salvate in figure/\n")
+# Figura 5: presenza formale (grado) e premio effettivo (forza / grado) dei titoli
+g5 <- ggplot(metriche_titoli, aes(x = premio_medio, y = reorder(categoria, premio_medio))) +
+  geom_col(fill = "#24779A", width = 0.7) +
+  geom_text(aes(label = paste0(grado, "/15")), hjust = -0.15, size = 3.4, colour = "#203347") +
+  scale_x_continuous(limits = c(0, 3.6)) +
+  labs(title = "Quanto vale in media ciascun titolo, e in quanti Ministeri conta",
+       x = "Premio medio (punti su base 100); accanto alla barra: Ministeri che lo riconoscono", y = NULL)
+ggsave("figure/05_premio_titoli.png", g5, width = 9, height = 6, dpi = 300, bg = "white")
+
+# -----------------------------------------------------------------------------
+# 2b. Proiezioni e community detection (lezione 20)
+# -----------------------------------------------------------------------------
+# Proiezione sui Ministeri: due Ministeri sono legati se premiano gli stessi titoli
+# (peso = numero di titoli in comune); stessa logica per i titoli.
+proiezioni <- bipartite_projection(rete_plot)
+proiezione_ministeri <- proiezioni$proj1
+proiezione_titoli    <- proiezioni$proj2
+cat("Densita' proiezione Ministeri:", edge_density(proiezione_ministeri),
+    "| titoli:", round(edge_density(proiezione_titoli), 3), "\n")
+
+set.seed(42)
+partizioni <- list(
+  Louvain     = cluster_louvain(proiezione_ministeri),
+  Fast_greedy = cluster_fast_greedy(proiezione_ministeri),
+  Walktrap    = cluster_walktrap(proiezione_ministeri)
+)
+comunita <- tibble(metodo = names(partizioni), partizione = unname(partizioni)) |>
+  transmute(metodo,
+            n_comunita = map_int(partizione, length),
+            modularita = map_dbl(partizione, \(p) round(modularity(proiezione_ministeri, membership(p)), 3)))
+print(comunita)
+write_csv(comunita, "figure/comunita_ministeri.csv")
 
 # -----------------------------------------------------------------------------
 # 3. Versioni delle figure per le slide: senza titolo (lo porta la slide)
@@ -245,11 +232,11 @@ cat("Fatto: figure salvate in figure/\n")
 senza_titolo <- theme(plot.title = element_blank(), plot.subtitle = element_blank())
 ggsave("figure/slide_01_tpi.png", g1 + senza_titolo + labs(x = NULL) + theme(text = element_text(size = 14)),
        width = 7.4, height = 5.6, dpi = 300, bg = "white")
-ggsave("figure/slide_02_composizione.png", g2 + senza_titolo + theme(text = element_text(size = 13)) +
-         guides(fill = guide_legend(ncol = 2)),
-       width = 7.8, height = 5.9, dpi = 300, bg = "white")
-ggsave("figure/slide_03_performance.png", g3 + senza_titolo + theme(text = element_text(size = 13),
-         plot.margin = margin(5, 22, 5, 5)),
+ggsave("figure/slide_02_composizione.png", g2 + senza_titolo + theme(text = element_text(size = 13)),
+       width = 7.2, height = 6.2, dpi = 300, bg = "white")
+ggsave("figure/slide_03_performance.png", g3 + senza_titolo + theme(text = element_text(size = 13)),
        width = 7.4, height = 5.7, dpi = 300, bg = "white")
-ggsave("figure/slide_04_rete.png", g4 + senza_titolo, width = 10.4, height = 8, dpi = 300, bg = "white")
+ggsave("figure/slide_04_rete.png", g4 + senza_titolo, width = 10, height = 7.7, dpi = 300, bg = "white")
+ggsave("figure/slide_05_premio.png", g5 + senza_titolo + labs(x = "Premio medio (punti su base 100)") + theme(text = element_text(size = 14)),
+       width = 8, height = 6, dpi = 300, bg = "white")
 cat("Figure per le slide salvate\n")
