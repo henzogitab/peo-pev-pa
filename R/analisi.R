@@ -59,14 +59,14 @@ tpi_long <- tpi |>
   mutate(step = factor(step, levels = c("step1_nom", "step3_tpi"),
                        labels = c("Anzianità nominale", "TPI (anzianità reale)")))
 
-ordine <- tpi |> arrange(step3_tpi) |> pull(ministry_label)
+ordine_ministeri_per_tpi <- tpi |> arrange(step3_tpi) |> pull(ministry_label)
 
 # Figura 1: dal peso nominale al peso reale dell'anzianita'
 # geom_line con group unisce i due punti dello stesso Ministero
-g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine))) +
+g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine_ministeri_per_tpi))) +
   geom_line(aes(group = ministry_label), colour = "grey75", linewidth = 1.2) +
   geom_point(aes(colour = step), size = 3.4) +
-  geom_text(data = tpi, aes(x = step3_tpi, y = factor(ministry_label, levels = ordine),
+  geom_text(data = tpi, aes(x = step3_tpi, y = factor(ministry_label, levels = ordine_ministeri_per_tpi),
                             label = paste0(round(step3_tpi), "%")),
             inherit.aes = FALSE, nudge_x = 2.4, hjust = 0, size = 3.2, colour = "#d1495b") +
   scale_colour_manual(values = c("#9aa5b1", "#d1495b"), name = NULL) +
@@ -77,7 +77,7 @@ g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine)
 ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = "white")
 
 # Figura 2: composizione della base ordinaria (perché il TPI sale)
-comp <- tpi |>
+composizione_base <- tpi |>
   transmute(ministry_label,
             `Performance (sterilizzata)` = perf_max,
             `Titoli sterilizzati (triennale, formazione MAECI)` = bachelor_pts + sterilized_extra_pts,
@@ -89,7 +89,7 @@ comp <- tpi |>
   mutate(quota = 100 * punti / base_ordinaria,
          componente = factor(componente, levels = c("Performance (sterilizzata)", "Titoli sterilizzati (triennale, formazione MAECI)",
                                                     "Altri criteri ordinari", "Titoli contendibili", "Esperienza")))
-g2 <- ggplot(comp, aes(x = quota, y = factor(ministry_label, levels = ordine), fill = componente)) +
+g2 <- ggplot(composizione_base, aes(x = quota, y = factor(ministry_label, levels = ordine_ministeri_per_tpi), fill = componente)) +
   geom_col(width = 0.75) +
   scale_fill_manual(values = c("#d9d9d9", "#bdbdbd", "#a1d99b", "#4c78a8", "#d1495b"), name = NULL) +
   scale_x_continuous(labels = \(x) paste0(x, "%"), expand = expansion(mult = c(0, 0.02))) +
