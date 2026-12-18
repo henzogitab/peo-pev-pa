@@ -25,7 +25,7 @@ theme_set(theme_minimal(base_size = 12) +
 # un nome italiano per leggibilita'
 procedure_peo <- read_csv("data/peo_procedure.csv", show_col_types = FALSE) |>
   rename(triennale_pt = bachelor_pts,
-         sterilized_extra_pt = sterilized_extra_pts,
+         maeci_sterilizzata_pt = sterilized_extra_pts,
          titoli_max = titles_max)
 archi <- read_csv("data/peo_titoli_archi.csv", show_col_types = FALSE) |>
   filter(!sterilizzato)   # nella rete solo i titoli realmente contendibili
@@ -54,9 +54,9 @@ tpi <- procedure_peo |>
 # Seconda sterilizzazione: quota dei punti per i titoli gia' assegnata
 # al titolo di accesso (triennale) e alla formazione obbligatoria (MAECI)
 peso_titolo_accesso <- procedure_peo |>
-  mutate(quota_titoli_sterilizzata = 100 * (triennale_pt + sterilized_extra_pt) / titoli_max)
+  mutate(quota_titoli_sterilizzata = 100 * (triennale_pt + maeci_sterilizzata_pt) / titoli_max)
 peso_titolo_accesso |>
-  select(ministry_code, titoli_max, triennale_pt, sterilized_extra_pt, quota_titoli_sterilizzata) |>
+  select(ministry_code, titoli_max, triennale_pt, maeci_sterilizzata_pt, quota_titoli_sterilizzata) |>
   arrange(quota_titoli_sterilizzata) |>
   print(n = Inf)
 
@@ -89,25 +89,51 @@ g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine_
   theme(legend.position = "top")
 ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = "white")
 
-# Figura 2: composizione della base ordinaria (perché il TPI sale)
+# Figura 2: composizione della base ordinaria (perche' il TPI sale)
+# A sinistra le parti contendibili (esperienza, titoli contendibili, test della
+# Salute), a destra quelle che non distinguono i candidati. La tacca nera segna
+# il confine; il numero accanto e' l'ampiezza del contendibile sulla base.
 composizione_base <- tpi |>
   transmute(ministry_label,
-            `Performance (sterilizzata)` = perf_max,
-            `Titoli sterilizzati (triennale, formazione MAECI)` = triennale_pt + sterilized_extra_pt,
+            `Performance (massimo per quasi tutti)` = perf_max,
+            `Titoli già assegnati (triennale, formazione MAECI)` = triennale_pt + maeci_sterilizzata_pt,
+            `Test finale (solo Salute)` = other_ordinary_max,
             `Titoli contendibili` = c_peo,
-            `Altri criteri ordinari` = other_ordinary_max,
             Esperienza = exp_max,
             base_ordinaria) |>
   pivot_longer(-c(ministry_label, base_ordinaria), names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / base_ordinaria,
-         componente = factor(componente, levels = c("Performance (sterilizzata)", "Titoli sterilizzati (triennale, formazione MAECI)",
-                                                    "Altri criteri ordinari", "Titoli contendibili", "Esperienza")))
-g2 <- ggplot(composizione_base, aes(x = quota, y = factor(ministry_label, levels = ordine_ministeri_per_tpi), fill = componente)) +
-  geom_col(width = 0.75) +
-  scale_fill_manual(values = c("#d9d9d9", "#bdbdbd", "#a1d99b", "#4c78a8", "#d1495b"), name = NULL) +
+         contendibile = componente %in% c("Esperienza", "Titoli contendibili", "Test finale (solo Salute)"),
+         componente = factor(componente, levels = c("Performance (massimo per quasi tutti)",
+                                                    "Titoli gi\u00e0 assegnati (triennale, formazione MAECI)",
+                                                    "Test finale (solo Salute)", "Titoli contendibili", "Esperienza")))
+
+confine_contendibile <- composizione_base |>
+  filter(contendibile) |>
+  group_by(ministry_label) |>
+  summarise(quota_contendibile = sum(quota))
+
+ordine_ministeri_per_contendibile <- confine_contendibile |>
+  arrange(quota_contendibile) |>
+  pull(ministry_label)
+
+g2 <- ggplot(composizione_base, aes(x = quota, y = factor(ministry_label, levels = ordine_ministeri_per_contendibile))) +
+  geom_col(aes(fill = componente), width = 0.75) +
+  geom_point(data = confine_contendibile, aes(x = quota_contendibile), shape = "|", size = 6.5, colour = "black") +
+  geom_text(data = confine_contendibile, aes(x = quota_contendibile, label = paste0(round(quota_contendibile), "%")),
+            hjust = -0.35, size = 3.6, fontface = "bold", colour = "black") +
+  scale_fill_manual(values = c("Esperienza" = "#d1495b", "Titoli contendibili" = "#4c78a8",
+                               "Test finale (solo Salute)" = "#a1d99b",
+                               "Titoli gi\u00e0 assegnati (triennale, formazione MAECI)" = "#bdbdbd",
+                               "Performance (massimo per quasi tutti)" = "#e3e3e3"),
+                    breaks = c("Esperienza", "Titoli contendibili", "Test finale (solo Salute)",
+                               "Titoli gi\u00e0 assegnati (triennale, formazione MAECI)",
+                               "Performance (massimo per quasi tutti)"),
+                    name = NULL) +
   scale_x_continuous(labels = \(x) paste0(x, "%"), expand = expansion(mult = c(0, 0.02))) +
-  labs(title = "Composizione della base ordinaria (base 100)",
-       subtitle = "In grigio le componenti che di fatto non discriminano", x = NULL, y = NULL) +
+  labs(title = "Composizione della base ordinaria: contendibile e non contendibile",
+       subtitle = "A sinistra della tacca nera i punti che distinguono i candidati; il numero ne indica l'ampiezza",
+       x = NULL, y = NULL) +
   theme(legend.position = "bottom", legend.direction = "vertical")
 ggsave("figure/02_composizione_base.png", g2, width = 8, height = 6, dpi = 300, bg = "white")
 
