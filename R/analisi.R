@@ -174,6 +174,27 @@ g3 <- grafico_perf(11) +
                   caption = "Punti persi calcolati sul centro della fascia di punti che il bando assegna")
 ggsave("figure/03_performance_concentrazione.png", g3, width = 10, height = 6.5, dpi = 300, bg = "white")
 
+# Prova di robustezza: la media triennale dei bandi
+# I dati sono annuali e non dicono chi resta nella fascia alta da un anno all'altro.
+# Caso peggiore: ogni anno resta sotto il massimo una persona diversa. Allora chi
+# e' in fascia alta tutti e tre gli anni (e quindi anche in media) e' almeno
+# 1 - (quota sotto il massimo nell'anno 1 + anno 2 + anno 3).
+# Senza dati pluriennali si usa tre volte la quota dell'ultimo anno.
+triennio <- inc_sint |>
+  mutate(anno_singolo = quota,
+         caso_peggiore = pmax(0, 100 - 3 * (100 - quota))) |>
+  select(ministry_code, ministry_label, anno_singolo, caso_peggiore) |>
+  arrange(desc(anno_singolo))
+# Controllo con dati veri: MEF Funzionari 2022-2024 (fascia >= 0,80)
+mef_triennio <- read_csv("data/perf_distribuzioni.csv", show_col_types = FALSE) |>
+  filter(ministry_code == "MEF", area == "Funzionari", reference_year %in% 2022:2024) |>
+  group_by(reference_year) |>
+  summarise(sotto = 100 * sum(count[threshold_lower < 0.8 | is.na(threshold_lower)]) / first(evaluated_count)) |>
+  summarise(caso_peggiore_dati_reali = 100 - sum(sotto))
+print(triennio)
+print(mef_triennio)
+write_csv(triennio, "figure/performance_media_triennale.csv")
+
 # -----------------------------------------------------------------------------
 # 2. Rete bipartita pesata Ministeri - titoli contendibili
 # -----------------------------------------------------------------------------
