@@ -10,6 +10,7 @@
 | base_ordinaria | punteggio massimo ordinario, senza maggiorazione per anzianità (90, 100, 120 o 150) |
 | perf_max, exp_max, titles_max | massimi di performance, esperienza e titoli/capacità culturali |
 | other_ordinary_max, other_ordinary_label | altri criteri dentro la base (solo Salute: test finale da 10 punti) |
+| other_ordinary_public_bank | `TRUE` se le domande del test sono estratte da banche dati pubblicate in anticipo. Salute: avviso del 7/8/2026, test online asincrono da qualsiasi postazione, finestra di 6 giorni, simulazione ripetibile, nessuna penalità |
 | seniority_bonus_max | maggiorazione per mancata progressione da oltre 6 anni; **esclusa** dalla base |
 | title_main_max | massimo del titolo di studio principale |
 | diploma_pts | punti del diploma di scuola secondaria di secondo grado (titolo dei funzionari non laureati in servizio, ad esaurimento) |
@@ -59,7 +60,7 @@ Il campo `quota_fascia_alta` è la quota di valutati con punteggio pari ad almen
 
 - Step 1, peso nominale: `exp_max / base_ordinaria`.
 - Step 2, performance azzerata: `exp_max / (base_ordinaria − perf_max)`. È uno scenario limite, giustificato dal fatto che la fascia alta raccoglie dall'88% al 100% del personale.
-- Step 3, TPI: `exp_max / (exp_max + c_peo + other_ordinary_max)`.
+- TPI: `exp_max / (exp_max + c_peo + altri criteri contendibili)`, dove gli altri criteri sono contendibili solo se `other_ordinary_public_bank` è `FALSE`. Con la banca dati pubblica il test della Salute è trattato come sterilizzato.
 
 Limite da dichiarare: anche l'esperienza ha un massimo che non tutti raggiungono. Il TPI misura quindi il peso relativo dei criteri, non il punteggio dei singoli candidati.
 

@@ -24,7 +24,10 @@ theme_set(theme_minimal(base_size = 12) +
 # Alcune colonne del dataset (nomi in inglese, vedi docs/codebook.md) prendono
 # un nome italiano per leggibilita'
 procedure_peo <- read_csv("data/peo_procedure.csv", show_col_types = FALSE) |>
-  rename(diploma_pt = diploma_pts,
+  rename(esperienza_max = exp_max,
+         titoli_contendibili_pt = c_peo,
+         altri_criteri_max = other_ordinary_max,
+         diploma_pt = diploma_pts,
          triennale_pt = bachelor_pts,
          maeci_sterilizzata_pt = sterilized_extra_pts,
          titoli_max = titles_max)
@@ -34,23 +37,27 @@ perf  <- read_csv("data/perf_sintesi.csv", show_col_types = FALSE)
 
 # Controlli di coerenza: la base ordinaria è la somma dei criteri,
 # il bonus anzianità (seniority_bonus_max) resta fuori dalla base.
-stopifnot(all(with(procedure_peo, perf_max + exp_max + titoli_max + other_ordinary_max) == procedure_peo$base_ordinaria))
+stopifnot(all(with(procedure_peo, perf_max + esperienza_max + titoli_max + altri_criteri_max) == procedure_peo$base_ordinaria))
 stopifnot(n_distinct(procedure_peo$ministry_code) == 15)
 
 # -----------------------------------------------------------------------------
-# 1. Tenure Power Index in tre passaggi
+# 1. Tenure Power Index
 # -----------------------------------------------------------------------------
-# Step 1 (nominale): esperienza / base ordinaria
-# Step 2 (performance sterilizzata): la performance è costante per quasi tutti
-#         -> esce dal denominatore (scenario limite, documentato in perf_sintesi)
-# Step 3 (TPI): si toglie anche la quota di titoli assorbita dalla triennale
-#         TPI = Esperienza / (Esperienza + C_PEO + Altri criteri ordinari)
+# Peso nominale: esperienza / base ordinaria del bando.
+# TPI: peso dell'esperienza sui soli punti che distinguono i candidati.
+#   - performance: quasi tutti al massimo (sezione performance) -> fuori
+#   - titoli: la triennale (titolo di accesso) vale 0 -> solo titoli contendibili
+#   - altri criteri: il test della Salute usa banche dati pubbliche -> fuori
+#   TPI = Esperienza / (Esperienza + titoli contendibili + altri criteri contendibili)
 tpi <- procedure_peo |>
   mutate(
-    step1_nom    = 100 * exp_max / base_ordinaria,
-    step2_perf   = 100 * exp_max / (base_ordinaria - perf_max),
-    step3_tpi    = 100 * exp_max / (exp_max + c_peo + other_ordinary_max)
+    # altri criteri contendibili: il test della Salute attinge a banche dati
+    # pubblicate in anticipo e si svolge online, da casa -> sterilizzato
+    altri_criteri_contendibili = if_else(other_ordinary_public_bank, 0, altri_criteri_max),
+    peso_nominale = 100 * esperienza_max / base_ordinaria,
+    tpi = 100 * esperienza_max / (esperienza_max + titoli_contendibili_pt + altri_criteri_contendibili)
   )
+
 
 # Seconda sterilizzazione: quota dei punti per i titoli che resta contendibile.
 # Analisi: la laurea triennale (titolo di accesso) vale 0, come la formazione
@@ -66,26 +73,26 @@ titoli_contendibili |>
   print(n = Inf)
 
 tpi |>
-  select(ministry_code, base_ordinaria, exp_max, c_peo, step1_nom, step2_perf, step3_tpi) |>
-  arrange(desc(step3_tpi)) |>
+  select(ministry_code, base_ordinaria, esperienza_max, titoli_contendibili_pt, altri_criteri_contendibili, peso_nominale, tpi) |>
+  arrange(desc(tpi)) |>
   mutate(across(where(is.double), \(x) round(x, 1))) |>
   print(n = Inf)
 
 tpi_long <- tpi |>
-  select(ministry_label, step1_nom, step3_tpi) |>
+  select(ministry_label, peso_nominale, tpi) |>
   pivot_longer(-ministry_label, names_to = "step", values_to = "peso") |>
-  mutate(step = factor(step, levels = c("step1_nom", "step3_tpi"),
+  mutate(step = factor(step, levels = c("peso_nominale", "tpi"),
                        labels = c("Anzianità nominale", "TPI (anzianità reale)")))
 
-ordine_ministeri_per_tpi <- tpi |> arrange(step3_tpi) |> pull(ministry_label)
+ordine_ministeri_per_tpi <- tpi |> arrange(tpi) |> pull(ministry_label)
 
 # Figura 1: dal peso nominale al peso reale dell'anzianita'
 # geom_line con group unisce i due punti dello stesso Ministero
 g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine_ministeri_per_tpi))) +
   geom_line(aes(group = ministry_label), colour = "grey75", linewidth = 1.2) +
   geom_point(aes(colour = step), size = 3.4) +
-  geom_text(data = tpi, aes(x = step3_tpi, y = factor(ministry_label, levels = ordine_ministeri_per_tpi),
-                            label = paste0(round(step3_tpi), "%")),
+  geom_text(data = tpi, aes(x = tpi, y = factor(ministry_label, levels = ordine_ministeri_per_tpi),
+                            label = paste0(round(tpi), "%")),
             inherit.aes = FALSE, nudge_x = 2.4, hjust = 0, size = 3.2, colour = "#d1495b") +
   scale_colour_manual(values = c("#9aa5b1", "#d1495b"), name = NULL) +
   scale_x_continuous(limits = c(20, 107), breaks = seq(20, 100, 20), labels = \(x) paste0(x, "%")) +
@@ -147,16 +154,17 @@ composizione_base <- tpi |>
   transmute(ministry_label,
             `Performance (massimo per quasi tutti)` = perf_max,
             `Titoli già assegnati (triennale, formazione MAECI)` = triennale_pt + maeci_sterilizzata_pt,
-            `Test finale (solo Salute)` = other_ordinary_max,
-            `Titoli contendibili` = c_peo,
-            Esperienza = exp_max,
+            `Test finale Salute (banca dati pubblica)` = altri_criteri_max,
+            `Titoli contendibili` = titoli_contendibili_pt,
+            Esperienza = esperienza_max,
             base_ordinaria) |>
   pivot_longer(-c(ministry_label, base_ordinaria), names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / base_ordinaria,
-         contendibile = componente %in% c("Esperienza", "Titoli contendibili", "Test finale (solo Salute)"),
+         contendibile = componente %in% c("Esperienza", "Titoli contendibili"),
          componente = factor(componente, levels = c("Performance (massimo per quasi tutti)",
+                                                    "Test finale Salute (banca dati pubblica)",
                                                     "Titoli gi\u00e0 assegnati (triennale, formazione MAECI)",
-                                                    "Test finale (solo Salute)", "Titoli contendibili", "Esperienza")))
+                                                    "Titoli contendibili", "Esperienza")))
 
 confine_contendibile <- composizione_base |>
   filter(contendibile) |>
@@ -173,10 +181,10 @@ g2 <- ggplot(composizione_base, aes(x = quota, y = factor(ministry_label, levels
   geom_text(data = confine_contendibile, aes(x = quota_contendibile, label = paste0(round(quota_contendibile), "%")),
             hjust = -0.35, size = 3.6, fontface = "bold", colour = "black") +
   scale_fill_manual(values = c("Esperienza" = "#d1495b", "Titoli contendibili" = "#4c78a8",
-                               "Test finale (solo Salute)" = "#a1d99b",
+                               "Test finale Salute (banca dati pubblica)" = "#cfcfcf",
                                "Titoli gi\u00e0 assegnati (triennale, formazione MAECI)" = "#bdbdbd",
                                "Performance (massimo per quasi tutti)" = "#e3e3e3"),
-                    breaks = c("Esperienza", "Titoli contendibili", "Test finale (solo Salute)",
+                    breaks = c("Esperienza", "Titoli contendibili", "Test finale Salute (banca dati pubblica)",
                                "Titoli gi\u00e0 assegnati (triennale, formazione MAECI)",
                                "Performance (massimo per quasi tutti)"),
                     name = NULL) +
