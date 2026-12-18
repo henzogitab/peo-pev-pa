@@ -26,3 +26,13 @@ Valori controllati sul testo estratto: MEF, INT, LAV, MIMIT, MASE, SAL, MIM, AID
 - **`06_..._MIMIT_MIT_MASE.xlsx`, MASE-PEO-2025**: i titoli sono ancora codificati come «tabella analitica non acquisita». Il dato è ora disponibile: triennale 25, magistrale 30, titoli ulteriori fino a 4.
 
 Il nuovo dataset (`data/`) usa i valori corretti. I vecchi xlsx non sono stati modificati.
+
+## 4. Griglia completa dei titoli (18 dicembre 2026)
+
+`data/peo_titoli_griglia.csv` è generato da `scripts/01_griglia_titoli.py` a partire dalle estrazioni 03 e 05–08. Due interventi:
+
+- **Lavoro:** l'errore del par. 3 si propagava anche ai titoli ulteriori della griglia. Lo script sostituisce quei valori con quelli del D.D. 304/2025, art. 4, par. C.2: 3 (dottorato, specializzazione, master II, abilitazione), 2 (ulteriore magistrale), 1,40 (ulteriore triennale), 1 (master I).
+- **MAECI:** la formazione (15/22/30 ore → 2/3/4 punti) stava nel foglio `PEO_AltriCriteri`; ora è nella griglia come gruppo `formazione`.
+- **Ambiente:** l'estrazione era «ambigua»; la griglia è trascritta dalla Tabella B dell'Accordo definitivo PEO 2025.
+
+Controllo: in tutti i 15 Ministeri la triennale della griglia coincide con `bachelor_pts`; i titoli ulteriori coincidono con `peo_titoli_archi.csv`, salvo le voci uniche dei bandi che negli archi sono riportate su più categorie.

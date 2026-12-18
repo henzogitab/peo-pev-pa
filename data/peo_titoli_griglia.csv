@@ -30,10 +30,13 @@ LAV,LAV-PEO-2024-FUN-T-04,principale,professional_qualification,Qualifica profes
 LAV,LAV-PEO-2024-FUN-T-03,principale,upper_secondary,Diploma secondario quadriennale o quinquennale,13.0,17.0,best_title,"art. 4, lett. C.1",
 LAV,LAV-PEO-2024-FUN-T-02,principale,bachelor,Laurea triennale,15.0,17.0,best_title,"art. 4, lett. C.1",
 LAV,LAV-PEO-2024-FUN-T-01,principale,master_degree,Laurea magistrale o equivalente,17.0,17.0,best_title,"art. 4, lett. C.1",
-LAV,LAV-PEO-2024-FUN-T-08,ulteriore,postgraduate_master,Master di I livello,0.3,3.0,each,"art. 4, lett. C.2",
-LAV,LAV-PEO-2024-FUN-T-07,ulteriore,bachelor,Laurea triennale ulteriore,0.7,3.0,each,"art. 4, lett. C.2",
-LAV,LAV-PEO-2024-FUN-T-05,ulteriore,master_degree,Laurea magistrale o equivalente ulteriore,1.0,3.0,each,"art. 4, lett. C.2",
-LAV,LAV-PEO-2024-FUN-T-06,ulteriore,doctorate,"Dottorato, specializzazione, master di II livello o abilitazione",1.0,3.0,each,"art. 4, lett. C.2",
+LAV,LAV-PEO-2024-FUN-TIT-C2-4,ulteriore,postgraduate_master,Master di I livello,1.0,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+LAV,LAV-PEO-2024-FUN-TIT-C2-3,ulteriore,bachelor,Ulteriore laurea triennale,1.4,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+LAV,LAV-PEO-2024-FUN-TIT-C2-2,ulteriore,master_degree,"Ulteriore laurea magistrale, specialistica o vecchio ordinamento",2.0,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+LAV,LAV-PEO-2024-FUN-TIT-C2-1,ulteriore,doctorate,"Dottorato, diploma di specializzazione, master di II livello, abilitazione professionale",3.0,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+MAECI,MAECI-PEO-2025-FUN-FORM-1,formazione,training_hours,Ore di formazione 2025 certificate dal capo ufficio: almeno 15,2.0,4.0,best_band,"CCI PEO 10/11/2025, Allegato A",sterilizzata nell'analisi: soglia massima (30 ore) sotto l'obbligo annuo di 40 ore
+MAECI,MAECI-PEO-2025-FUN-FORM-2,formazione,training_hours,Ore di formazione 2025 certificate dal capo ufficio: almeno 22,3.0,4.0,best_band,"CCI PEO 10/11/2025, Allegato A",sterilizzata nell'analisi: soglia massima (30 ore) sotto l'obbligo annuo di 40 ore
+MAECI,MAECI-PEO-2025-FUN-FORM-3,formazione,training_hours,Ore di formazione 2025 certificate dal capo ufficio: almeno 30,4.0,4.0,best_band,"CCI PEO 10/11/2025, Allegato A",sterilizzata nell'analisi: soglia massima (30 ore) sotto l'obbligo annuo di 40 ore
 MAECI,MAECI-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,11.0,30.0,best_title,"Allegato A, titoli",
 MAECI,MAECI-PEO-2025-FUN-T-2,principale,bachelor,Laurea triennale,17.0,30.0,best_title,"Allegato A, titoli",
 MAECI,MAECI-PEO-2025-FUN-T-3,principale,master_degree,Laurea magistrale/specialistica/ciclo unico/VO,23.0,30.0,best_title,"Allegato A, titoli",

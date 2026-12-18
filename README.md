@@ -4,7 +4,7 @@
 
 Dataset e codice per misurare il **peso reale dell'anzianità di servizio** nelle progressioni economiche orizzontali (PEO, differenziali stipendiali) dell'**Area Funzionari** di **15 Ministeri** italiani. Per ogni Ministero è considerata l'ultima annualità disponibile (2023-2026).
 
-> **English summary.** A comparative dataset on the scoring rules of within-grade pay progressions (PEO) for the *Funzionari* grade in 15 Italian ministries. The data show how two mechanisms reduce the other criteria to the seniority component. Performance appraisals cluster at the top: 88-100% of staff fall in the band that earns full or near-full points in 9 of the 10 ministries where published ratings can be matched to the call's bands. Much of the education score is absorbed by the entry-level degree. As a result, the effective weight of seniority (*Tenure Power Index*) rises from 26-40% on paper to 68-95%. Data in `data/` (CSV, UTF-8), R code in `R/`, codebook in `docs/codebook.md`. Data: CC BY 4.0; code: MIT.
+> **English summary.** A comparative dataset on the scoring rules of within-grade pay progressions (PEO) for the *Funzionari* grade in 15 Italian ministries. The data show how two mechanisms reduce the other criteria to the seniority component. Performance appraisals cluster at the top: 88-100% of staff fall in the band that earns full or near-full points in 9 of the 10 ministries where published ratings can be matched to the call's bands. Much of the education score is absorbed by the entry-level degree. As a result, the effective weight of seniority (*Tenure Power Index*) rises from 26-40% on paper to 74-95%. A real ranking (Ministry of Health, 510 candidates) confirms it: seniority explains almost all of the variance of the total score. Data in `data/` (CSV, UTF-8), R code in `R/`, codebook in `docs/codebook.md`, analytical choices and their sources in `docs/scelte_di_analisi.md`. Data: CC BY 4.0; code: MIT.
 
 ## Stato del repository
 
@@ -34,6 +34,7 @@ figure/                    figure prodotte da R/analisi.R
 sources/                   estremi degli atti usati (tipo, numero o protocollo, data)
 docs/codebook.md           descrizione delle variabili e delle regole di costruzione
 docs/verifica_fonti.md     controlli svolti sulle fonti
+docs/scelte_di_analisi.md  regole dell'analisi (sterilizzazioni) con citazione degli atti
 ```
 
 ## Come riprodurre le analisi
