@@ -4,7 +4,7 @@ GIU,Giustizia,Ministero della giustizia,2023,"Avviso DOG 21/09/2023 (Accordo 22/
 INT,Interno,Ministero dell'interno,2025,Bando progressioni economiche 2025 (PROGR_EC_25),md locale,120,48,36,36,0,,False,3.6,34,28.0,31,34,2,"Laurea richiesta per il profilo: triennale 31, magistrale 34",0.0,5.0
 LAV,Lavoro,Ministero del lavoro e delle politiche sociali,2024,D.D. n. 304 del 17/06/2025 - PEO 2024 Funzionari,md locale,100,40,40,20,0,,False,1.8,17,13.0,15,17,3,,0.0,5.0
 MIMIT,Imprese e made in Italy,Ministero delle imprese e del made in Italy,2026,Circolare prot. 2008 del 02/07/2026 - PEO 2026,md locale,100,40,30,30,0,,False,3.0,23,17.0,20,23,7,,0.0,10.0
-MIT,Infrastrutture e trasporti,Ministero delle infrastrutture e dei trasporti,2025,Bando PEO 2025,dossier + web,100,40,40,20,0,,False,3.0,20,15.0,18,20,0,Nessun titolo ulteriore valutato,0.0,2.0
+MIT,Infrastrutture e trasporti,Ministero delle infrastrutture e dei trasporti,2025,"Bando PEO 2025, D.D. rep. 84 del 22/10/2025 (Accordo integrativo definitivo 29/09/2025), art. 2",md locale,100,40,40,20,0,,False,3.0,20,15.0,18,20,0,Nessun titolo ulteriore valutato,0.0,2.0
 MASE,Ambiente,Ministero dell'ambiente e della sicurezza energetica,2025,"Accordo definitivo PEO 2025 (31/12/2025), Tabella B; bando prot. 55737 del 12/03/2026",md locale,100,40,26,34,0,,False,1.8,30,20.0,25,30,4,,0.0,9.0
 SAL,Salute,Ministero della salute,2025,Bando PEO 268 Funzionari,md locale,100,40,30,20,10,Test finale di autoformazione (10 punti nella base 100),True,0.0,18,14.0,16,18,2,,0.0,4.0
 MIM,Istruzione e merito,Ministero dell'istruzione e del merito,2024,"CCNI progressioni economiche 31/12/2024, Tabella B",md locale,100,40,30,30,0,,False,1.8,25,15.0,20,25,5,,0.0,10.0

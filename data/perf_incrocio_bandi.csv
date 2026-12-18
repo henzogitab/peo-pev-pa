@@ -8,7 +8,7 @@ INT,2022,Giudizio annuale (tutto il personale),Non adeguata,14,0.0,0.0,48,Giudiz
 MIMIT,2024,Punteggio su 100 (personale non dirigente),90-100,1723,36.0,40.0,40,Bando 2026: conversione lineare media/25 x 40,1
 MIMIT,2024,Punteggio su 100 (personale non dirigente),60-89,6,24.0,35.6,40,,2
 MIMIT,2024,Punteggio su 100 (personale non dirigente),< 60,1,0.0,24.0,40,,3
-MIT,2024,Punteggio su 100 (percettori premio),92-100,5673,40.0,40.0,40,"Bando: media 23-25 su 25 -> 40; raccordo 100/25 ipotizzato (divisione per 4), da documentare",1
+MIT,2024,Punteggio su 100 (percettori premio),92-100,5673,40.0,40.0,40,"Bando rep. 84/2025, art. 2 punto 2: media in venticinquesimi arrotondata all'intero (23-25 -> 40, 20-22 -> 30, 17-19 -> 25); raccordo 100/25 ipotizzato (divisione per 4). Con l'arrotondamento una media di 22,5 (90/100) vale già 40.",1
 MIT,2024,Punteggio su 100 (percettori premio),80-91,118,30.0,30.0,40,,2
 MASE,2024,Punteggio finale (personale non dirigente),90-100,599,38.0,40.0,40,"Bando: 94,01-100 -> 40; 90-94 -> 38",1
 MASE,2024,Punteggio finale (personale non dirigente),60-89,74,20.0,35.0,40,,2

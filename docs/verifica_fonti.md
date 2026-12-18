@@ -18,7 +18,7 @@ Giustizia non ha una cartella di fonti locali: il dossier si basa su fonti web, 
 
 ## 2. Controllo dei valori (PEO Funzionari, ultima annualità)
 
-Valori controllati sul testo estratto: MEF, INT, LAV, MIMIT, MASE, SAL, MIM, AID, MAECI, TUR. Valori controllati sul PDF ufficiale online: MUR, MASAF, DIF. Valori ripresi dal dossier: GIU, MIT, MIC (il PDF del MIC è solo immagine). Tutti i `c_peo` coincidono con la Tabella 1 dell'articolo v12.
+Valori controllati sul testo estratto: MEF, INT, LAV, MIMIT, MASE, SAL, MIM, AID, MAECI, TUR. Valori controllati sul PDF ufficiale online: MUR, MASAF, DIF. Valori ripresi in origine dal dossier: GIU, MIT, MIC; ora tutti verificati sul testo integrale dei bandi (sezione 5). Tutti i `c_peo` coincidono con la Tabella 1 dell'articolo v12.
 
 ## 3. Errori trovati nei vecchi dataset xlsx (agosto)
 
@@ -43,3 +43,4 @@ Controllo: in tutti i 15 Ministeri la triennale della griglia coincide con `bach
 - **Difesa:** bando 2026 prot. 0078616 del 30/11/2026, griglia identica al 2025; annualità aggiornata al 2026.
 - **Agricoltura:** avviso PEO 2025 prot. 0049129 del 02/02/2026: performance (9 fasce, 25–40 punti), esperienza 30, titoli 23 + ulteriori 7, maggiorazione 5% su b) + c): tutti i valori confermati. Confermato anche l'avviso PEO 2024 prot. 0089976 del 26/02/2025 (non usato nel dataset, che riporta l'annualità più recente).
 - **Cultura:** bando PEO 2025 rep. 2431 del 10/8/2026, Tabella C: performance 40 (fasce 40/38/36/0), esperienza 40, titoli 20 (diploma 10, triennale 13, magistrale 17; ulteriori 1/2/3/2/1/2): tutti i valori confermati. Il bando è stato sostituito dal rep. 2507 del 21/8/2026, non acquisito; la circolare n. 176/2026 ne riporta gli stessi criteri (40/40/20, Tabelle A, B, C).
+- **Trasporti:** bando PEO 2025, D.D. rep. 84 del 22/10/2025, art. 2: esperienza 40 (3 punti/anno nell'ultima posizione, 0,5 prima, 0,3 in altre PA), performance 40 (media in venticinquesimi: 23-25 → 40, 20-22 → 30, 17-19 → 25), titoli 20 (licenza media 10, qualifica 13, diploma 15, triennale 18, magistrale 20; il titolo superiore assorbe l'inferiore, nessun titolo ulteriore), maggiorazione 5% di esperienza + titoli per chi non progredisce da oltre 6 anni (max 3 punti): tutti i valori confermati. La griglia è unica per le tre aree. L'Accordo definitivo del 29/9/2025 è citato ma non acquisito.

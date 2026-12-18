@@ -86,7 +86,7 @@ Limite da dichiarare: anche l'esperienza ha un massimo che non tutti raggiungono
 Ogni fascia delle distribuzioni pubblicate è tradotta nell'intervallo di punti che il bando assegnerebbe con quel voto. L'intervallo nasce quando la fascia pubblicata è più larga degli scaglioni del bando. Si ipotizza lo stesso voto nei tre anni: la media triennale comprime ulteriormente la distribuzione. Casi particolari:
 
 - **Interno**: dato 2022, corrispondenza esatta giudizio → punti.
-- **MIT**: conversione punteggio/100 → scala 25 ipotizzata.
+- **MIT**: il bando (rep. 84/2025) esprime la media in venticinquesimi, arrotondata all'intero; i dati pubblicati sono su 100, quindi la conversione /4 resta un'ipotesi.
 - **MAECI**: misura di produttività; 100 → 38 punti più eventuali maggiorazioni.
 - **Lavoro**: fasce FRD non convertibili nella scala del bando.
 - **MASAF**: dato 2020.
