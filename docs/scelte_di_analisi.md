@@ -29,6 +29,8 @@ Una voce è **sterilizzata** quando, di fatto, tutti i candidati ottengono lo st
 
 **Difesa: quasi sterilizzata dalla griglia.** Bando 2026 (prot. 0078616 del 30/11/2026), Allegato C1, sezione C: media delle ultime tre valutazioni da 71 a 100 = 60 punti, da 41 a 70 = 56 punti, fino a 40 = 0; chi non è valutato per motivi diversi da disciplina, scarso rendimento o assenze riceve d'ufficio 80. Tra le due fasce positive la distanza è 4 punti su 150.
 
+**Cultura: quasi sterilizzata dalla griglia.** Bando PEO 2025 (rep. 2431 del 10/8/2026), Tabella C, voce A: media delle valutazioni oltre il 70% = 40 punti, tra 40% e 70% = 38, tra 20% e 40% = 36; solo la valutazione negativa vale 0. Tra le fasce positive la distanza massima è 4 punti su 100.
+
 **Eccezione.** MAECI: solo il voto 100 vale il massimo (38 punti); 51% al massimo.
 
 ## 2. Laurea triennale = 0

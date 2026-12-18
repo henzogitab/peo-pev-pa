@@ -42,3 +42,4 @@ Controllo: in tutti i 15 Ministeri la triennale della griglia coincide con `bach
 - **Giustizia:** avviso DOG del 21/9/2023: tutti i valori confermati.
 - **Difesa:** bando 2026 prot. 0078616 del 30/11/2026, griglia identica al 2025; annualità aggiornata al 2026.
 - **Agricoltura:** avviso PEO 2025 prot. 0049129 del 02/02/2026: performance (9 fasce, 25–40 punti), esperienza 30, titoli 23 + ulteriori 7, maggiorazione 5% su b) + c): tutti i valori confermati. Confermato anche l'avviso PEO 2024 prot. 0089976 del 26/02/2025 (non usato nel dataset, che riporta l'annualità più recente).
+- **Cultura:** bando PEO 2025 rep. 2431 del 10/8/2026, Tabella C: performance 40 (fasce 40/38/36/0), esperienza 40, titoli 20 (diploma 10, triennale 13, magistrale 17; ulteriori 1/2/3/2/1/2): tutti i valori confermati. Il bando è stato sostituito dal rep. 2507 del 21/8/2026, non acquisito; la circolare n. 176/2026 ne riporta gli stessi criteri (40/40/20, Tabelle A, B, C).

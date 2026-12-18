@@ -84,15 +84,15 @@ MEF,MEF-PEO-2025-FUN-TIT-A4,ulteriore,postgraduate_master,Master di secondo live
 MEF,MEF-PEO-2025-FUN-TIT-A5,ulteriore,specialization,Diploma di specializzazione,3.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
 MEF,MEF-PEO-2025-FUN-TIT-A7,ulteriore,professional_license,Abilitazione professionale,3.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
 MEF,MEF-PEO-2025-FUN-TIT-A6,ulteriore,doctorate,Dottorato,4.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
-MIC,MIC-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,10.0,20.0,best_title,"Tabella di area, sezione C",
-MIC,MIC-PEO-2025-FUN-T-2,principale,bachelor,Diploma universitario o laurea triennale,13.0,20.0,best_title,"Tabella di area, sezione C",
-MIC,MIC-PEO-2025-FUN-T-3,principale,master_degree,"Laurea magistrale, specialistica o vecchio ordinamento",17.0,20.0,best_title,"Tabella di area, sezione C",
-MIC,MIC-PEO-2025-FUN-T-4,ulteriore,postgraduate_master,Corso di perfezionamento o master annuale,1.0,20.0,one_per_type,"Tabella di area, ulteriori titoli",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
-MIC,MIC-PEO-2025-FUN-T-8,ulteriore,professional_license,Abilitazione professionale non universitaria con esame di Stato,1.0,20.0,one_per_type,"Tabella di area, ulteriori titoli",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
-MIC,MIC-PEO-2025-FUN-T-5,ulteriore,specialization,Corso o master almeno biennale o diploma di specializzazione almeno biennale,2.0,20.0,one_per_type,"Tabella di area, ulteriori titoli",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
-MIC,MIC-PEO-2025-FUN-T-7,ulteriore,professional_license,Abilitazione professionale post-lauream con esame di Stato,2.0,20.0,one_per_type,"Tabella di area, ulteriori titoli",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
-MIC,MIC-PEO-2025-FUN-T-9,ulteriore,master_degree,Ulteriore laurea,2.0,20.0,one_per_type,"Tabella di area, ulteriori titoli",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
-MIC,MIC-PEO-2025-FUN-T-6,ulteriore,doctorate,Dottorato o specializzazione triennale,3.0,20.0,one_per_type,"Tabella di area, ulteriori titoli",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,10.0,20.0,best_title,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",
+MIC,MIC-PEO-2025-FUN-T-2,principale,bachelor,Diploma universitario o laurea triennale,13.0,20.0,best_title,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",
+MIC,MIC-PEO-2025-FUN-T-3,principale,master_degree,"Laurea magistrale, specialistica o vecchio ordinamento",17.0,20.0,best_title,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",
+MIC,MIC-PEO-2025-FUN-T-4,ulteriore,postgraduate_master,Corso di perfezionamento o master annuale,1.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-8,ulteriore,professional_license,Abilitazione professionale non universitaria con esame di Stato,1.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-5,ulteriore,specialization,Corso o master almeno biennale o diploma di specializzazione almeno biennale,2.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-7,ulteriore,professional_license,Abilitazione professionale post-lauream con esame di Stato,2.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-9,ulteriore,master_degree,Ulteriore laurea,2.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-6,ulteriore,doctorate,Dottorato o specializzazione triennale,3.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
 MIM,MIM-PEO-2024-FUN-T-1,principale,professional_qualification,Diploma triennale o qualifica professionale,10.0,25.0,best_title,tabella B,
 MIM,MIM-PEO-2024-FUN-T-2,principale,upper_secondary,Diploma secondario superiore,15.0,25.0,best_title,tabella B,
 MIM,MIM-PEO-2024-FUN-T-3,principale,bachelor,Laurea triennale o diploma accademico di primo livello,20.0,25.0,best_title,tabella B,
