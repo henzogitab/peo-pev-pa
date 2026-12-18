@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Se usi questo dataset, citalo come indicato qui sotto. / If you use this dataset, please cite it as below."
 type: dataset
-title: "Anzianità, performance e titoli nelle progressioni economiche orizzontali dei Ministeri italiani (Area Funzionari)"
-version: 1.1.0
+title: "Progressioni economiche e tra le aree nei Ministeri italiani: criteri dei bandi (PEO e PEV) e peso dell'anzianità"
+version: 2.0.0
 date-released: 2026-12-18
 authors:
   - family-names: "Ramella"
@@ -12,16 +12,19 @@ license: CC-BY-4.0
 doi: "10.5281/zenodo.25304387"
 repository-code: "https://github.com/henzogitab/peo-pev-pa"
 abstract: >-
-  Dataset comparato sui criteri delle progressioni economiche orizzontali (PEO,
-  differenziali stipendiali) dell'Area Funzionari in 15 Ministeri italiani
-  (ultima annualità disponibile, 2023-2026). Contiene i pesi di performance,
-  esperienza e titoli; i punti assegnati ai titoli di studio e ai titoli ulteriori;
-  le distribuzioni aggregate delle valutazioni individuali, incrociate con gli
-  scaglioni dei bandi. Include il codice R per il Tenure Power Index e per la rete
-  bipartita Ministeri-titoli.
+  Dataset dei criteri di punteggio delle progressioni del personale non dirigente
+  di 15 Ministeri italiani, come scritti negli accordi e nei bandi: progressioni
+  economiche all'interno delle aree (PEO; aree Operatori, Assistenti e Funzionari,
+  2021-2026; 106 record) e progressioni tra le aree (PEV; 119 profili, 2023-2026),
+  con fasce di performance, regole di anzianità, titoli, prove e altri criteri,
+  ciascuno collegato all'atto, all'articolo e alla pagina. Include un'analisi
+  dell'Area Funzionari con distribuzioni aggregate delle valutazioni della
+  performance e codice R per il Tenure Power Index e la rete bipartita
+  Ministeri-titoli.
 keywords:
   - pubblico impiego
   - progressioni economiche
+  - progressioni verticali
   - valutazione della performance
   - anzianità di servizio
   - public administration

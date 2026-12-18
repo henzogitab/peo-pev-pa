@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0] - 2026-12-18
+Dataset completo: tutte le PEO e le PEV dei 15 Ministeri, tutte le aree.
+- Nuova cartella `data/completo/`: 106 record PEO (35 procedure, 2021-2026, aree Operatori, Assistenti, Funzionari) e 119 profili PEV (32 procedure, 2023-2026, compresi gli accessi alle Elevate professionalità), in tabelle collegate per performance, esperienza, titoli, prove, percorsi di accesso e altri criteri. Ogni regola cita l'atto, la pagina e l'articolo.
+- Nuovo `data/completo/fonti_atti.csv`: 112 atti citati con gli estremi (senza URL) e lo stato di verifica; 82 letti sul testo integrale.
+- Nuovo `scripts/02_dataset_completo.py`, `docs/schema_dataset_completo.md`, `sources/documenti_cartella.txt`.
+- Procedure aggiunte dal testo integrale: Turismo PEO 2025 Assistenti; Difesa PEO 2026 (3 aree); Giustizia Archivi notarili PEO 2023; MEF PEV 2023 (Assistenti→Funzionari, Operatori→Assistenti); Giustizia DOG PEV 2026; Cultura PEV 2025 Operatori→Assistenti.
+- Correzioni: Ambiente PEO 2025 trascritto dalle Tabelle A e B dell'Accordo definitivo; Lavoro PEO 2024 Funzionari, titoli ulteriori; sigla unica `SAL` per la Salute.
+- Verifiche sul testo integrale dei bandi Cultura (PEO 2025, rep. 2431, e circolare 176/2026) e Trasporti (PEO 2025, rep. 84): valori confermati.
+- Lacune segnalate, senza valori ricostruiti: MIMIT PEO 2021, MASE PEO 2024, MUR PEO 2022, Allegato 2 della PEV MIC a regime.
+- L'analisi Area Funzionari (`data/` e `R/analisi.R`) non cambia.
+
 ## [1.1.0] - 2026-12-18
 - Nuovo `data/peo_titoli_griglia.csv`: griglia completa dei titoli di ogni bando (titolo principale dalla licenza elementare alla magistrale, titoli ulteriori, post lauream).
 - Nuova colonna `diploma_pts` in `peo_procedure.csv`: punti del diploma di secondo grado, per i funzionari non laureati ancora in servizio.

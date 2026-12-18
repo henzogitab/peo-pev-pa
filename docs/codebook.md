@@ -1,5 +1,7 @@
 # Codebook
 
+> Questo codebook descrive i file dell'analisi Area Funzionari (`data/*.csv`). Il dataset completo PEO e PEV (`data/completo/`) è descritto in `docs/schema_dataset_completo.md`.
+
 ## peo_procedure.csv
 
 | variabile | significato |
