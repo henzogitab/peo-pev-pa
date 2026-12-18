@@ -27,6 +27,8 @@ Una voce è **sterilizzata** quando, di fatto, tutti i candidati ottengono lo st
 
 **Giustizia: sterilizzata dalla griglia stessa.** Avviso DOG 21/9/2023, art. 5, c. 5: per ciascuno degli anni 2019, 2020 e 2021 il livello di performance da 81 a 100 vale 10 punti, da 41 a 80 vale 9,75, da 20 a 40 vale 9,50; «Per il dipendente non valutato sarà attribuita la valutazione del livello di performance da 20 a 40». Su 30 punti la distanza massima tra due candidati è 1,5 punti, anche senza alcun dato sulle valutazioni.
 
+**Difesa: quasi sterilizzata dalla griglia.** Bando 2026 (prot. 0078616 del 30/11/2026), Allegato C1, sezione C: media delle ultime tre valutazioni da 71 a 100 = 60 punti, da 41 a 70 = 56 punti, fino a 40 = 0; chi non è valutato per motivi diversi da disciplina, scarso rendimento o assenze riceve d'ufficio 80. Tra le due fasce positive la distanza è 4 punti su 150.
+
 **Eccezione.** MAECI: solo il voto 100 vale il massimo (38 punti); 51% al massimo.
 
 ## 2. Laurea triennale = 0

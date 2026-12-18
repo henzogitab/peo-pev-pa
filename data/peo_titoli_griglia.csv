@@ -1,11 +1,11 @@
 ministry_code,title_rule_id,gruppo,title_level,titolo,punti,tetto_gruppo,conteggio,riferimento,note
-DIF,DIF-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,40.0,45.0,best_title,sezione B,
-DIF,DIF-PEO-2025-FUN-T-2,principale,bachelor,Laurea triennale coerente,42.0,45.0,best_title,sezione B,
-DIF,DIF-PEO-2025-FUN-T-3,principale,master_degree,Laurea magistrale/specialistica/VO coerente,44.0,45.0,best_title,sezione B,
-DIF,DIF-PEO-2025-FUN-T-4,ulteriore,postgraduate_master,Master I livello o corso annuale,0.25,0.5,one_per_type,sezione B,"Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
-DIF,DIF-PEO-2025-FUN-T-5,ulteriore,professional_license,Abilitazione non universitaria,0.25,0.5,one_per_type,sezione B,"Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
-DIF,DIF-PEO-2025-FUN-T-6,ulteriore,doctorate,"Master II, dottorato o specializzazione",0.25,0.5,one_per_type,sezione B,"Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
-DIF,DIF-PEO-2025-FUN-T-7,ulteriore,professional_license,Abilitazione post-lauream,0.25,0.5,one_per_type,sezione B,"Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,40.0,45.0,best_title,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)",
+DIF,DIF-PEO-2025-FUN-T-2,principale,bachelor,Laurea triennale coerente,42.0,45.0,best_title,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)",
+DIF,DIF-PEO-2025-FUN-T-3,principale,master_degree,Laurea magistrale/specialistica/VO coerente,44.0,45.0,best_title,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)",
+DIF,DIF-PEO-2025-FUN-T-4,ulteriore,postgraduate_master,Master I livello o corso annuale,0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-5,ulteriore,professional_license,Abilitazione non universitaria,0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-6,ulteriore,doctorate,"Master II, dottorato o specializzazione",0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-7,ulteriore,professional_license,Abilitazione post-lauream,0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
 GIU,GIU-PEO-2023-FUN-T-01,principale,elementary,Licenza elementare,10.0,27.0,best_title,Titoli principali,
 GIU,GIU-PEO-2023-FUN-T-02,principale,middle_school,Diploma di scuola secondaria di primo grado,15.0,27.0,best_title,Titoli principali,
 GIU,GIU-PEO-2023-FUN-T-03,principale,professional_qualification,Qualifica professionale triennale,17.0,27.0,best_title,Titoli principali,

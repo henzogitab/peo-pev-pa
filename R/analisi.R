@@ -320,6 +320,7 @@ graduatoria_salute |>
             solo_diploma = sum(titoli == 14)) |>
   print()
 
+set.seed(42)  # geom_jitter: stessa disposizione dei punti a ogni esecuzione
 g7 <- ggplot(graduatoria_salute, aes(x = esperienza, y = totale, colour = esito)) +
   geom_jitter(width = 0.15, height = 0.15, size = 2, alpha = 0.7) +
   scale_colour_manual(values = c("Vincitore" = "#C2414F", "Non vincitore" = "#9aa5b1"), name = NULL) +

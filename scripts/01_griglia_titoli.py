@@ -68,6 +68,9 @@ out = pd.concat([out, pd.DataFrame([dict(ministry_code='MAECI', title_rule_id=f'
         punti=p, tetto_gruppo=4, conteggio='best_band', riferimento='CCI PEO 10/11/2025, Allegato A',
         note='sterilizzata nell\'analisi: soglia massima (30 ore) sotto l\'obbligo annuo di 40 ore')
         for i, (h, p) in enumerate(maeci)])])
+# Difesa: l'estrazione riguarda il bando 2025; il bando 2026 (prot. 0078616 del
+# 30/11/2026) ha la stessa griglia dei titoli (Allegato C1, sezione B).
+out.loc[out.ministry_code == 'DIF', 'riferimento'] = 'Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)'
 out = out.sort_values(['ministry_code', 'gruppo', 'punti'], ascending=[True, True, True])
 out.to_csv('data/peo_titoli_griglia.csv', index=False)
 print(out.groupby('ministry_code').size())
