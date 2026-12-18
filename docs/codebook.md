@@ -39,6 +39,22 @@ Tutte le voci titolo di ciascun bando, così come scritte: titolo principale (da
 
 Fonte: estrazioni strutturate dei bandi (fogli `PEO_Titoli`), script `scripts/01_griglia_titoli.py`. Ambiente: Tabella B dell'Accordo definitivo PEO 2025. Interno: la laurea vale di più se richiesta per il profilo; il dataset usa il valore "richiesta" (31).
 
+## salute_graduatoria_funz_2025.csv
+
+Punteggi dei 510 candidati non esclusi della PEO Funzionari 2025 del Ministero della salute (268 differenziali), dall'avviso di pubblicazione della graduatoria finale provvisoria. Una riga per candidato, identificato dal codice anonimo CABN.
+
+| variabile | significato |
+|---|---|
+| cabn | codice anonimo della domanda |
+| performance | media delle ultime tre valutazioni (max 40) |
+| esperienza | esperienza professionale (max 30) |
+| titoli | capacità culturali e professionali (max 20; diploma 14, triennale 16, magistrale 18, post lauream fino a +2) |
+| test | test di autoformazione (max 10) |
+| totale | punteggio complessivo |
+| codice_duplicato | `TRUE` per il codice 100369, che nell'elenco ufficiale compare due volte con punteggi diversi; l'analisi tiene la prima riga |
+
+Estrazione controllata: per ogni riga la somma delle quattro componenti coincide con il totale.
+
 ## peo_titoli_archi.csv (rete bipartita)
 
 Un arco esiste se il bando assegna punti a quella categoria. Restano esclusi i titoli inferiori alla laurea (compreso il corso IFTS del MASAF) e la triennale di accesso, il cui valore è fissato a 0.

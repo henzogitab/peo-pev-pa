@@ -292,6 +292,44 @@ print(pavimento_economia_dati_reali)
 write_csv(media_triennale, "figure/performance_media_triennale.csv")
 
 # -----------------------------------------------------------------------------
+# 1b. Controllo sul campo: la graduatoria reale della PEO Funzionari Salute 2025
+# -----------------------------------------------------------------------------
+# 510 candidati non esclusi, punteggi per componente; vincono i primi 268.
+graduatoria_salute <- read_csv("data/salute_graduatoria_funz_2025.csv",
+                               col_types = cols(cabn = col_character())) |>
+  filter(!(codice_duplicato & duplicated(cabn))) |>
+  arrange(desc(totale)) |>
+  mutate(esito = if_else(row_number() <= 268, "Vincitore", "Non vincitore"))
+
+# Quanto pesa ogni componente: quota della varianza del totale che le si deve
+# (covarianza della componente con il totale / varianza del totale)
+peso_componenti_salute <- graduatoria_salute |>
+  summarise(across(c(performance, esperienza, titoli, test),
+                   \(x) 100 * cov(x, totale) / var(totale)))
+print(peso_componenti_salute)
+
+graduatoria_salute |>
+  summarise(performance_al_massimo = 100 * mean(performance == 40),
+            test_al_massimo = 100 * mean(test == 10),
+            correlazione_esperienza_totale = cor(esperienza, totale)) |>
+  print()
+
+graduatoria_salute |>
+  group_by(esito) |>
+  summarise(candidati = n(), esperienza_media = mean(esperienza),
+            solo_diploma = sum(titoli == 14)) |>
+  print()
+
+g7 <- ggplot(graduatoria_salute, aes(x = esperienza, y = totale, colour = esito)) +
+  geom_jitter(width = 0.15, height = 0.15, size = 2, alpha = 0.7) +
+  scale_colour_manual(values = c("Vincitore" = "#C2414F", "Non vincitore" = "#9aa5b1"), name = NULL) +
+  labs(title = "Salute, PEO Funzionari 2025: il punteggio totale segue l'esperienza",
+       subtitle = "510 candidati; vincono i primi 268",
+       x = "Punti di esperienza (max 30)", y = "Punteggio totale (max 100)") +
+  theme(legend.position = "top")
+ggsave("figure/07_salute_graduatoria.png", g7, width = 8, height = 6, dpi = 300, bg = "white")
+
+# -----------------------------------------------------------------------------
 # 2. Rete bipartita pesata Ministeri - titoli contendibili
 # -----------------------------------------------------------------------------
 nodi <- bind_rows(
@@ -394,4 +432,6 @@ ggsave("figure/slide_05_premio.png", g5 + senza_titolo + labs(x = "Premio medio 
        width = 8, height = 6, dpi = 300, bg = "white")
 ggsave("figure/slide_06_titoli.png", g6 + senza_titolo + theme(text = element_text(size = 13)),
        width = 7.2, height = 6.2, dpi = 300, bg = "white")
+ggsave("figure/slide_07_salute.png", g7 + senza_titolo + theme(text = element_text(size = 14)),
+       width = 7.4, height = 5.6, dpi = 300, bg = "white")
 cat("Figure per le slide salvate\n")
