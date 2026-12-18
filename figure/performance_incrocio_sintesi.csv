@@ -1,4 +1,4 @@
-ministry_code,anno,max_voto,n_tot,n_top,quota,n_resto,etichetta,ministry_label
+ministry_code,anno,max_voto,n_tot,n_top,quota_al_massimo,n_resto,etichetta,ministry_label
 INT,2022,48,15297,14392,94.08380728247369,905,"94,1%",Interno (2022)
 MAECI,2024,38,1663,853,51.292844257366205,810,"51,3%",Esteri (2024)
 MASAF,2020,40,1247,1147,91.98075380914194,100,"92,0%",Agricoltura (2020)

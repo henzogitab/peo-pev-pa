@@ -114,16 +114,16 @@ inc_fasce <- inc |>
                             punti_persi <= 10 ~ "da 4 a 10 punti in meno",
                             TRUE ~ "oltre 10 punti in meno"))
 
-inc_sint <- inc_fasce |>
+valutazioni_per_ministero <- inc_fasce |>
   group_by(ministry_code, anno = anno_dati, max_voto = perf_max_voto) |>
   summarise(n_tot = sum(n), n_top = sum(n[al_massimo]), .groups = "drop") |>
-  mutate(quota = 100 * n_top / n_tot,
+  mutate(quota_al_massimo = 100 * n_top / n_tot,
          n_resto = n_tot - n_top,
-         etichetta = paste0(trimws(format(round(quota, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
+         etichetta = paste0(trimws(format(round(quota_al_massimo, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
   left_join(proc |> select(ministry_code, ministry_label), by = "ministry_code") |>
   mutate(ministry_label = paste0(ministry_label, " (", anno, ")"),
-         ministry_label = reorder(ministry_label, quota))
-write_csv(inc_sint, "figure/performance_incrocio_sintesi.csv")
+         ministry_label = reorder(ministry_label, quota_al_massimo))
+write_csv(valutazioni_per_ministero, "figure/performance_incrocio_sintesi.csv")
 
 inc_resto <- inc_fasce |>
   filter(!al_massimo) |>
@@ -132,14 +132,14 @@ inc_resto <- inc_fasce |>
   group_by(ministry_code) |>
   mutate(quota_resto = 100 * n / sum(n)) |>
   ungroup() |>
-  left_join(inc_sint |> select(ministry_code, ministry_label), by = "ministry_code") |>
+  left_join(valutazioni_per_ministero |> select(ministry_code, ministry_label), by = "ministry_code") |>
   mutate(classe = factor(classe, levels = c("oltre 10 punti in meno", "da 4 a 10 punti in meno",
                                             "da 1 a 3 punti in meno")),
          etichetta = if_else(quota_resto >= 12, paste0(round(quota_resto), "%"), ""))
 write_csv(inc_resto, "figure/performance_sotto_il_massimo.csv")
 
 grafico_perf <- function(base = 11) {
-  p_sx <- ggplot(inc_sint, aes(x = quota, y = ministry_label)) +
+  p_sx <- ggplot(valutazioni_per_ministero, aes(x = quota_al_massimo, y = ministry_label)) +
     geom_col(width = 0.7, fill = "#1b4f72") +
     geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", size = base / 3.4, fontface = "bold") +
     scale_x_continuous(limits = c(0, 100), breaks = c(0, 50, 100), expand = c(0, 0),
@@ -151,7 +151,7 @@ grafico_perf <- function(base = 11) {
     geom_col(width = 0.7) +
     geom_text(aes(label = etichetta), position = position_stack(vjust = 0.5),
               colour = "white", size = base / 3.6, fontface = "bold") +
-    geom_text(data = inc_sint, aes(x = 101, y = ministry_label, label = paste0("n = ", n_resto)),
+    geom_text(data = valutazioni_per_ministero, aes(x = 101, y = ministry_label, label = paste0("n = ", n_resto)),
               inherit.aes = FALSE, hjust = 0, size = base / 3.8, colour = "grey35") +
     scale_fill_manual(values = c("oltre 10 punti in meno" = "#C2414F",
                                  "da 4 a 10 punti in meno" = "#E39B5B",
@@ -180,20 +180,19 @@ ggsave("figure/03_performance_concentrazione.png", g3, width = 10, height = 6.5,
 # e' in fascia alta tutti e tre gli anni (e quindi anche in media) e' almeno
 # 1 - (quota sotto il massimo nell'anno 1 + anno 2 + anno 3).
 # Senza dati pluriennali si usa tre volte la quota dell'ultimo anno.
-triennio <- inc_sint |>
-  mutate(anno_singolo = quota,
-         caso_peggiore = pmax(0, 100 - 3 * (100 - quota))) |>
-  select(ministry_code, ministry_label, anno_singolo, caso_peggiore) |>
-  arrange(desc(anno_singolo))
+media_triennale <- valutazioni_per_ministero |>
+  mutate(pavimento = pmax(0, 100 - 3 * (100 - quota_al_massimo))) |>
+  select(ministry_code, ministry_label, quota_al_massimo, pavimento) |>
+  arrange(desc(quota_al_massimo))
 # Controllo con dati veri: MEF Funzionari 2022-2024 (fascia >= 0,80)
-mef_triennio <- read_csv("data/perf_distribuzioni.csv", show_col_types = FALSE) |>
+pavimento_economia_dati_reali <- read_csv("data/perf_distribuzioni.csv", show_col_types = FALSE) |>
   filter(ministry_code == "MEF", area == "Funzionari", reference_year %in% 2022:2024) |>
   group_by(reference_year) |>
-  summarise(sotto = 100 * sum(count[threshold_lower < 0.8 | is.na(threshold_lower)]) / first(evaluated_count)) |>
-  summarise(caso_peggiore_dati_reali = 100 - sum(sotto))
-print(triennio)
-print(mef_triennio)
-write_csv(triennio, "figure/performance_media_triennale.csv")
+  summarise(quota_sotto_il_massimo = 100 * sum(count[threshold_lower < 0.8 | is.na(threshold_lower)]) / first(evaluated_count)) |>
+  summarise(pavimento = 100 - sum(quota_sotto_il_massimo))
+print(media_triennale)
+print(pavimento_economia_dati_reali)
+write_csv(media_triennale, "figure/performance_media_triennale.csv")
 
 # -----------------------------------------------------------------------------
 # 2. Rete bipartita pesata Ministeri - titoli contendibili
