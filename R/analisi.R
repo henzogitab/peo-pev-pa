@@ -21,15 +21,20 @@ theme_set(theme_minimal(base_size = 12) +
 # -----------------------------------------------------------------------------
 # 0. Dati
 # -----------------------------------------------------------------------------
-proc  <- read_csv("data/peo_procedure.csv", show_col_types = FALSE)
+# Alcune colonne del dataset (nomi in inglese, vedi docs/codebook.md) prendono
+# un nome italiano per leggibilita'
+procedure_peo <- read_csv("data/peo_procedure.csv", show_col_types = FALSE) |>
+  rename(triennale_pt = bachelor_pts,
+         sterilized_extra_pt = sterilized_extra_pts,
+         titoli_max = titles_max)
 archi <- read_csv("data/peo_titoli_archi.csv", show_col_types = FALSE) |>
   filter(!sterilizzato)   # nella rete solo i titoli realmente contendibili
 perf  <- read_csv("data/perf_sintesi.csv", show_col_types = FALSE)
 
 # Controlli di coerenza: la base ordinaria è la somma dei criteri,
 # il bonus anzianità (seniority_bonus_max) resta fuori dalla base.
-stopifnot(all(with(proc, perf_max + exp_max + titles_max + other_ordinary_max) == proc$base_ordinaria))
-stopifnot(n_distinct(proc$ministry_code) == 15)
+stopifnot(all(with(procedure_peo, perf_max + exp_max + titoli_max + other_ordinary_max) == procedure_peo$base_ordinaria))
+stopifnot(n_distinct(procedure_peo$ministry_code) == 15)
 
 # -----------------------------------------------------------------------------
 # 1. Tenure Power Index in tre passaggi
@@ -39,13 +44,21 @@ stopifnot(n_distinct(proc$ministry_code) == 15)
 #         -> esce dal denominatore (scenario limite, documentato in perf_sintesi)
 # Step 3 (TPI): si toglie anche la quota di titoli assorbita dalla triennale
 #         TPI = Esperienza / (Esperienza + C_PEO + Altri criteri ordinari)
-tpi <- proc |>
+tpi <- procedure_peo |>
   mutate(
     step1_nom    = 100 * exp_max / base_ordinaria,
     step2_perf   = 100 * exp_max / (base_ordinaria - perf_max),
-    step3_tpi    = 100 * exp_max / (exp_max + c_peo + other_ordinary_max),
-    quota_titoli_sterilizzata = 100 * (bachelor_pts + sterilized_extra_pts) / titles_max
+    step3_tpi    = 100 * exp_max / (exp_max + c_peo + other_ordinary_max)
   )
+
+# Seconda sterilizzazione: quota dei punti per i titoli gia' assegnata
+# al titolo di accesso (triennale) e alla formazione obbligatoria (MAECI)
+peso_titolo_accesso <- procedure_peo |>
+  mutate(quota_titoli_sterilizzata = 100 * (triennale_pt + sterilized_extra_pt) / titoli_max)
+peso_titolo_accesso |>
+  select(ministry_code, titoli_max, triennale_pt, sterilized_extra_pt, quota_titoli_sterilizzata) |>
+  arrange(quota_titoli_sterilizzata) |>
+  print(n = Inf)
 
 tpi |>
   select(ministry_code, base_ordinaria, exp_max, c_peo, step1_nom, step2_perf, step3_tpi) |>
@@ -80,7 +93,7 @@ ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = 
 composizione_base <- tpi |>
   transmute(ministry_label,
             `Performance (sterilizzata)` = perf_max,
-            `Titoli sterilizzati (triennale, formazione MAECI)` = bachelor_pts + sterilized_extra_pts,
+            `Titoli sterilizzati (triennale, formazione MAECI)` = triennale_pt + sterilized_extra_pt,
             `Titoli contendibili` = c_peo,
             `Altri criteri ordinari` = other_ordinary_max,
             Esperienza = exp_max,
@@ -120,7 +133,7 @@ valutazioni_per_ministero <- inc_fasce |>
   mutate(quota_al_massimo = 100 * n_top / n_tot,
          n_resto = n_tot - n_top,
          etichetta = paste0(trimws(format(round(quota_al_massimo, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
-  left_join(proc |> select(ministry_code, ministry_label), by = "ministry_code") |>
+  left_join(procedure_peo |> select(ministry_code, ministry_label), by = "ministry_code") |>
   mutate(ministry_label = paste0(ministry_label, " (", anno, ")"),
          ministry_label = reorder(ministry_label, quota_al_massimo))
 write_csv(valutazioni_per_ministero, "figure/performance_incrocio_sintesi.csv")
@@ -198,7 +211,7 @@ write_csv(media_triennale, "figure/performance_media_triennale.csv")
 # 2. Rete bipartita pesata Ministeri - titoli contendibili
 # -----------------------------------------------------------------------------
 nodi <- bind_rows(
-  proc  |> transmute(name = ministry_code, label = ministry_label, tipo = "Ministero"),
+  procedure_peo  |> transmute(name = ministry_code, label = ministry_label, tipo = "Ministero"),
   archi |> distinct(category_code, category_label, category_type) |>
     transmute(name = category_code, label = category_label, tipo = "Titolo", category_type)
 )
