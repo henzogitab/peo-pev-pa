@@ -112,30 +112,26 @@ inc_sint <- inc |>
     .groups  = "drop") |>
   mutate(quota = 100 * n_top / n_tot,
          scarto = max_voto - pmin_top,
-         classe = case_when(!mappabile ~ "fascia alta, conversione non determinabile",
-                            scarto == 0 ~ "tutti al massimo dei punti",
-                            scarto <= 2 ~ "al massimo o a 1-2 punti",
-                            TRUE ~ "fascia dei dati più larga di quella del bando"),
-         classe = factor(classe, levels = c("tutti al massimo dei punti", "al massimo o a 1-2 punti",
-                                            "fascia dei dati più larga di quella del bando",
-                                            "fascia alta, conversione non determinabile")),
-         punti = if_else(mappabile,
-                         if_else(scarto == 0, sprintf("%g/%g pt", max_voto, max_voto),
-                                 sprintf("%g–%g/%g pt", pmin_top, max_voto, max_voto)), "n.d."),
-         etichetta = sprintf("%.1f%%  →  %s", quota, punti)) |>
+         classe = case_when(!mappabile ~ "conversione nei punti del bando non determinabile",
+                            scarto == 0 ~ "fascia che vale esattamente il massimo",
+                            TRUE ~ "fascia che comprende il massimo e punteggi appena inferiori"),
+         classe = factor(classe, levels = c("fascia che vale esattamente il massimo",
+                                            "fascia che comprende il massimo e punteggi appena inferiori",
+                                            "conversione nei punti del bando non determinabile")),
+         etichetta = paste0(format(round(quota, 1), nsmall = 1, decimal.mark = ","), "%")) |>
   left_join(proc |> select(ministry_code, ministry_label), by = "ministry_code") |>
   mutate(ministry_label = paste0(ministry_label, " (", anno, ")"))
 write_csv(inc_sint, "figure/performance_incrocio_sintesi.csv")
 
 g3 <- ggplot(inc_sint, aes(x = quota, y = reorder(ministry_label, quota), fill = classe)) +
   geom_col(width = 0.7) +
-  geom_text(aes(label = etichetta), x = 2, hjust = 0, colour = "white", size = 3.3, fontface = "bold") +
-  scale_fill_manual(values = c("#1b4f72", "#4c78a8", "#9ecae1", "#bdbdbd"), name = "Punti del bando per quella fascia", drop = FALSE) +
+  geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", size = 3.6, fontface = "bold") +
+  scale_fill_manual(values = c("#1b4f72", "#7FA7CC", "#bdbdbd"), name = NULL, drop = FALSE) +
   scale_x_continuous(limits = c(0, 100), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
-  labs(title = "Quasi tutti nella fascia che vale il massimo (o quasi) dei punti",
-       subtitle = "Quota di personale nella fascia di valutazione compatibile con il massimo del bando.\nDati annuali: la media triennale usata dai bandi comprime ancora di più",
+  labs(title = "Quota di dipendenti che raggiunge il massimo dei punti di performance",
+       subtitle = "Ultima annualit\u00e0 pubblicata, tradotta negli scaglioni del bando di ciascun Ministero",
        x = NULL, y = NULL) +
-  theme(legend.position = "bottom", legend.direction = "vertical")
+  theme(legend.position = "bottom", legend.direction = "vertical", plot.margin = margin(5, 20, 5, 5))
 ggsave("figure/03_performance_concentrazione.png", g3, width = 8.5, height = 6.5, dpi = 300, bg = "white")
 
 # -----------------------------------------------------------------------------
