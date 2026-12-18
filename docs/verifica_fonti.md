@@ -36,3 +36,9 @@ Il nuovo dataset (`data/`) usa i valori corretti. I vecchi xlsx non sono stati m
 - **Ambiente:** l'estrazione era «ambigua»; la griglia è trascritta dalla Tabella B dell'Accordo definitivo PEO 2025.
 
 Controllo: in tutti i 15 Ministeri la triennale della griglia coincide con `bachelor_pts`; i titoli ulteriori coincidono con `peo_titoli_archi.csv`, salvo le voci uniche dei bandi che negli archi sono riportate su più categorie.
+
+## 5. Verifiche sul testo integrale (18 dicembre 2026)
+
+- **Giustizia:** avviso DOG del 21/9/2023: tutti i valori confermati.
+- **Difesa:** bando 2026 prot. 0078616 del 30/11/2026, griglia identica al 2025; annualità aggiornata al 2026.
+- **Agricoltura:** avviso PEO 2025 prot. 0049129 del 02/02/2026: performance (9 fasce, 25–40 punti), esperienza 30, titoli 23 + ulteriori 7, maggiorazione 5% su b) + c): tutti i valori confermati. Confermato anche l'avviso PEO 2024 prot. 0089976 del 26/02/2025 (non usato nel dataset, che riporta l'annualità più recente).
