@@ -102,13 +102,13 @@ titoli_per_ministero <- titoli_contendibili |>
   transmute(ministry_label = paste0(ministry_label, " (", titoli_max, " pt)"),
             quota_contendibile, quota_contendibile_diploma, titoli_max,
             `Contendibili (triennale = 0)` = titoli_max - triennale_pt - maeci_sterilizzata_pt,
-            `Contendibili in più se il titolo di accesso è il diploma` = triennale_pt - diploma_pt,
-            `Già assegnati a tutti` = diploma_pt + maeci_sterilizzata_pt) |>
+            `Contendibili (diploma = 0)` = triennale_pt - diploma_pt,
+            `Assegnati a tutti` = diploma_pt + maeci_sterilizzata_pt) |>
   pivot_longer(-c(ministry_label, quota_contendibile, quota_contendibile_diploma, titoli_max),
                names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / titoli_max,
-         componente = factor(componente, levels = c("Già assegnati a tutti",
-                                                    "Contendibili in più se il titolo di accesso è il diploma",
+         componente = factor(componente, levels = c("Assegnati a tutti",
+                                                    "Contendibili (diploma = 0)",
                                                     "Contendibili (triennale = 0)")))
 
 ordine_ministeri_per_titoli <- titoli_per_ministero |>
@@ -126,11 +126,11 @@ g6 <- ggplot(titoli_per_ministero, aes(x = quota, y = factor(ministry_label, lev
   geom_text(data = etichette_titoli, aes(x = quota_contendibile_diploma, label = paste0(round(quota_contendibile_diploma), "%")),
             hjust = -0.2, size = 3.4, fontface = "bold", colour = "grey45") +
   scale_fill_manual(values = c("Contendibili (triennale = 0)" = "#4c78a8",
-                               "Contendibili in più se il titolo di accesso è il diploma" = "#a9c4e2",
-                               "Già assegnati a tutti" = "#e6e6e6"),
+                               "Contendibili (diploma = 0)" = "#a9c4e2",
+                               "Assegnati a tutti" = "#e6e6e6"),
                     breaks = c("Contendibili (triennale = 0)",
-                               "Contendibili in più se il titolo di accesso è il diploma",
-                               "Già assegnati a tutti"),
+                               "Contendibili (diploma = 0)",
+                               "Assegnati a tutti"),
                     name = NULL) +
   scale_x_continuous(labels = \(x) paste0(x, "%"), expand = c(0, 0)) +
   labs(title = "Quanto dei punti per i titoli è davvero contendibile",
