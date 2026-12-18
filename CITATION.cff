@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Se usi questo dataset, citalo come indicato qui sotto. / If you use this dataset, please cite it as below."
 type: dataset
 title: "Anzianità, performance e titoli nelle progressioni economiche orizzontali dei Ministeri italiani (Area Funzionari)"
-version: 1.0.0
-date-released: 2026-12-16
+version: 1.1.0
+date-released: 2026-12-18
 authors:
   - family-names: "Ramella"
     given-names: "Enzo"

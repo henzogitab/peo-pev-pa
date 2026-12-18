@@ -24,7 +24,8 @@ theme_set(theme_minimal(base_size = 12) +
 # Alcune colonne del dataset (nomi in inglese, vedi docs/codebook.md) prendono
 # un nome italiano per leggibilita'
 procedure_peo <- read_csv("data/peo_procedure.csv", show_col_types = FALSE) |>
-  rename(triennale_pt = bachelor_pts,
+  rename(diploma_pt = diploma_pts,
+         triennale_pt = bachelor_pts,
          maeci_sterilizzata_pt = sterilized_extra_pts,
          titoli_max = titles_max)
 archi <- read_csv("data/peo_titoli_archi.csv", show_col_types = FALSE) |>
@@ -54,9 +55,12 @@ tpi <- procedure_peo |>
 # Seconda sterilizzazione: quota dei punti per i titoli gia' assegnata
 # al titolo di accesso (triennale) e alla formazione obbligatoria (MAECI)
 peso_titolo_accesso <- procedure_peo |>
-  mutate(quota_titoli_sterilizzata = 100 * (triennale_pt + maeci_sterilizzata_pt) / titoli_max)
+  mutate(quota_titoli_sterilizzata = 100 * (triennale_pt + maeci_sterilizzata_pt) / titoli_max,
+         # scenario per i funzionari non laureati (ad esaurimento): titolo di accesso = diploma
+         quota_con_diploma = 100 * (diploma_pt + maeci_sterilizzata_pt) / titoli_max)
 peso_titolo_accesso |>
-  select(ministry_code, titoli_max, triennale_pt, maeci_sterilizzata_pt, quota_titoli_sterilizzata) |>
+  select(ministry_code, titoli_max, diploma_pt, triennale_pt, maeci_sterilizzata_pt,
+         quota_titoli_sterilizzata, quota_con_diploma) |>
   arrange(quota_titoli_sterilizzata) |>
   print(n = Inf)
 
@@ -94,12 +98,12 @@ ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = 
 # assegnati a tutti (laurea triennale; formazione obbligatoria al MAECI).
 titoli_per_ministero <- peso_titolo_accesso |>
   transmute(ministry_label = paste0(ministry_label, " (", titoli_max, " pt)"),
-            quota_titoli_sterilizzata,
+            quota_titoli_sterilizzata, quota_con_diploma,
             `Titoli contendibili` = c_peo,
             `Laurea triennale (titolo di accesso)` = triennale_pt,
             `Formazione obbligatoria (solo MAECI)` = maeci_sterilizzata_pt,
             titoli_max) |>
-  pivot_longer(-c(ministry_label, quota_titoli_sterilizzata, titoli_max),
+  pivot_longer(-c(ministry_label, quota_titoli_sterilizzata, quota_con_diploma, titoli_max),
                names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / titoli_max,
          componente = factor(componente, levels = c("Formazione obbligatoria (solo MAECI)",
@@ -112,14 +116,22 @@ ordine_ministeri_per_titoli <- titoli_per_ministero |>
   pull(ministry_label)
 
 etichette_titoli <- titoli_per_ministero |>
-  distinct(ministry_label, quota_titoli_sterilizzata) |>
-  mutate(posizione = 100 - quota_titoli_sterilizzata / 2,
-         etichetta = paste0(round(quota_titoli_sterilizzata), "%"))
+  distinct(ministry_label, quota_titoli_sterilizzata, quota_con_diploma) |>
+  mutate(confine_diploma = 100 - quota_con_diploma,
+         etichetta = paste0(round(quota_titoli_sterilizzata), "%"),
+         etichetta_diploma = paste0(round(quota_con_diploma), "%"),
+         scenario = "Con il diploma come titolo di accesso (funzionari non laureati)")
 
 g6 <- ggplot(titoli_per_ministero, aes(x = quota, y = factor(ministry_label, levels = ordine_ministeri_per_titoli))) +
   geom_col(aes(fill = componente), width = 0.75) +
-  geom_text(data = etichette_titoli, aes(x = posizione, label = etichetta),
-            size = 3.6, fontface = "bold", colour = "black") +
+  geom_text(data = etichette_titoli, aes(x = 98.5, label = etichetta),
+            hjust = 1, size = 3.6, fontface = "bold", colour = "black") +
+  geom_point(data = etichette_titoli, aes(x = confine_diploma, shape = scenario),
+             size = 5.5, colour = "black") +
+  geom_text(data = etichette_titoli, aes(x = confine_diploma, label = etichetta_diploma),
+            hjust = -0.3, size = 3.2, colour = "grey25") +
+  scale_shape_manual(values = c("Con il diploma come titolo di accesso (funzionari non laureati)" = "|"),
+                     name = NULL) +
   scale_fill_manual(values = c("Titoli contendibili" = "#4c78a8",
                                "Laurea triennale (titolo di accesso)" = "#bdbdbd",
                                "Formazione obbligatoria (solo MAECI)" = "#8c8c8c"),
@@ -128,9 +140,10 @@ g6 <- ggplot(titoli_per_ministero, aes(x = quota, y = factor(ministry_label, lev
                     name = NULL) +
   scale_x_continuous(labels = \(x) paste0(x, "%"), expand = c(0, 0)) +
   labs(title = "Quanto dei punti per i titoli \u00e8 davvero contendibile",
-       subtitle = "Punti titoli del bando = 100%. In grigio, con la percentuale, i punti gi\u00e0 assegnati a tutti",
+       subtitle = "Punti titoli del bando = 100%. Grigio: gi\u00e0 assegnati con la triennale (% a destra). Tacca: con il diploma",
        x = NULL, y = NULL) +
-  theme(legend.position = "bottom", legend.direction = "vertical", plot.margin = margin(5, 15, 5, 5))
+  theme(legend.position = "bottom", legend.direction = "vertical", legend.box = "vertical",
+        legend.box.just = "left", plot.margin = margin(5, 15, 5, 5))
 ggsave("figure/06_titoli_contendibili.png", g6, width = 8, height = 6, dpi = 300, bg = "white")
 
 # Figura 2: composizione della base ordinaria (perche' il TPI sale)

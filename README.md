@@ -20,7 +20,8 @@ Dataset e codice per misurare il **peso reale dell'anzianità di servizio** nell
 
 ```
 data/
-  peo_procedure.csv        15 righe: pesi dei bandi, punti di triennale e magistrale, punti contendibili
+  peo_procedure.csv        15 righe: pesi dei bandi, punti di diploma, triennale e magistrale, punti contendibili
+  peo_titoli_griglia.csv   griglia completa dei titoli di ogni bando, diploma compreso
   peo_titoli_archi.csv     archi Ministero -> categoria di titolo, con premio normalizzato su base 100
   categorie_titoli.csv     categorie canoniche di titolo
   perf_distribuzioni.csv   distribuzioni aggregate delle valutazioni individuali

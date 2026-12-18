@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-18
+- Nuovo `data/peo_titoli_griglia.csv`: griglia completa dei titoli di ogni bando (titolo principale dalla licenza elementare alla magistrale, titoli ulteriori, post lauream).
+- Nuova colonna `diploma_pts` in `peo_procedure.csv`: punti del diploma di secondo grado, per i funzionari non laureati ancora in servizio.
+- Nuovo `scripts/01_griglia_titoli.py`. Controllo: la triennale della griglia coincide con `bachelor_pts` in tutti i 15 Ministeri.
+- Codice R: grafici della performance (quota al massimo e punti persi), prova della media triennale, peso del titolo di accesso con scenario diploma; nomi delle variabili in italiano.
+
 ## [1.0.0] - 2026-12-16
 Prima versione pubblica.
 - 15 Ministeri, PEO Area Funzionari, ultima annualità disponibile.

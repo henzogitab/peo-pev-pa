@@ -12,12 +12,31 @@
 | other_ordinary_max, other_ordinary_label | altri criteri dentro la base (solo Salute: test finale da 10 punti) |
 | seniority_bonus_max | maggiorazione per mancata progressione da oltre 6 anni; **esclusa** dalla base |
 | title_main_max | massimo del titolo di studio principale |
+| diploma_pts | punti del diploma di scuola secondaria di secondo grado (titolo dei funzionari non laureati in servizio, ad esaurimento) |
 | bachelor_pts, master_pts | punti della laurea triennale (titolo d'accesso) e della magistrale |
 | additional_titles_cap | tetto dei titoli ulteriori (per MUR e MIC i titoli ulteriori sono compresi nel massimo complessivo) |
 | sterilized_extra_pts | altri punti del blocco titoli sterilizzati oltre la triennale: MAECI 4, formazione (vedi sotto) |
 | c_peo | punti titolo contendibili = `titles_max − bachelor_pts − sterilized_extra_pts` |
 
 Identità di controllo: `perf_max + exp_max + titles_max + other_ordinary_max = base_ordinaria`.
+
+## peo_titoli_griglia.csv (griglia completa dei titoli)
+
+Tutte le voci titolo di ciascun bando, così come scritte: titolo principale (dalla licenza elementare alla laurea magistrale, dove previsti), titoli ulteriori e post lauream. È il dato grezzo; la scelta di trattare la triennale come titolo d'accesso (= 0) è dell'analisi, non del dataset.
+
+| variabile | significato |
+|---|---|
+| ministry_code | Ministero |
+| title_rule_id | identificativo della voce nell'estrazione di origine |
+| gruppo | `principale` (vale solo il titolo più elevato), `ulteriore`, `post_lauream` |
+| title_level | livello normalizzato (es. `upper_secondary`, `bachelor`, `master_degree`) |
+| titolo | denominazione della voce |
+| punti | punti della voce (per i titoli ulteriori: per ciascun titolo) |
+| tetto_gruppo | massimo del gruppo di voci |
+| conteggio | regola: titolo più elevato, somma con tetto, ecc. |
+| riferimento, note | articolo o tabella del bando; annotazioni |
+
+Fonte: estrazioni strutturate dei bandi (fogli `PEO_Titoli`), script `scripts/01_griglia_titoli.py`. Ambiente: Tabella B dell'Accordo definitivo PEO 2025. Interno: la laurea vale di più se richiesta per il profilo; il dataset usa il valore "richiesta" (31).
 
 ## peo_titoli_archi.csv (rete bipartita)
 
