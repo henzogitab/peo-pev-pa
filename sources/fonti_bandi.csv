@@ -1,7 +1,7 @@
 ministry_code,reference_year,tipo_atto,estremi,data_atto,verifica
 MEF,2025,Bando Area Funzionari PEO 2025,prot. 38723,2026-03-10,testo integrale
-GIU,2023,Accordo PEO 2023 (DOG),,2023-03-22,dossier
-GIU,2023,Avviso PEO 2023 (DOG),,2023-09-21,dossier
+GIU,2023,Accordo 22 marzo 2023 sugli sviluppi economici all'interno delle aree (DOG),,2023-03-22,citato nell'avviso; testo non acquisito
+GIU,2023,Avviso DOG 21 settembre 2023 - Accordo 22 marzo 2023 su sviluppi economici all'interno delle aree (art. 5: titoli e punteggi),,2023-09-21,testo integrale
 INT,2025,Bando progressioni economiche 2025,,2026-01-12,testo integrale
 LAV,2024,Decreto direttoriale - PEO 2024 Funzionari,D.D. n. 304,2025-06-17,testo integrale
 MIMIT,2026,Circolare di avvio PEO 2026,prot. 2008,2026-07-02,testo integrale
@@ -18,6 +18,6 @@ DIF,2025,Bando sviluppi economici 2025,,2025-11-27,PDF ufficiale
 MAECI,2025,Contratto collettivo integrativo PEO 2025,,2025-11-10,testo integrale
 TUR,2025,Bando PEO Area Funzionari 2025,,2025-12-16,testo integrale
 SAL,2025,"Avviso istruzioni test finale di autoformazione, PEO Funzionari",,2026-08-07,testo integrale
-SAL,2025,"Avviso simulazione test finale di autoformazione, PEO Assistenti e Funzionari",,,testo integrale
-SAL,2025,"Avviso autoformazione: banche dati di 300 quesiti, PEO Funzionari",,,testo integrale
-SAL,2025,"Avviso graduatoria finale provvisoria, PEO Funzionari (268 differenziali)",,,testo integrale
+SAL,2025,"Avviso simulazione test finale di autoformazione, PEO Assistenti e Funzionari",,2026-09-09,testo integrale
+SAL,2025,"Avviso autoformazione: banche dati di 300 quesiti, PEO Funzionari",,2026-06-23,testo integrale
+SAL,2025,"Avviso graduatoria finale provvisoria, PEO Funzionari (268 differenziali)",,2026-11-30,testo integrale

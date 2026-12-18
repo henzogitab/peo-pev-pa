@@ -25,6 +25,8 @@ Una voce è **sterilizzata** quando, di fatto, tutti i candidati ottengono lo st
 - I bandi usano la media di tre anni. Il caso peggiore (`pavimento = 100 − 3 × quota sotto il massimo`) resta sopra il 92% in 6 Ministeri su 10. Con i dati reali MEF 2022–2024 è 97,1%.
 - La graduatoria reale della Salute (`salute_graduatoria_funz_2025.csv`), che usa la media triennale, lo conferma: tutti i 510 candidati hanno almeno 35 punti su 40, l'89% ne ha 40.
 
+**Giustizia: sterilizzata dalla griglia stessa.** Avviso DOG 21/9/2023, art. 5, c. 5: per ciascuno degli anni 2019, 2020 e 2021 il livello di performance da 81 a 100 vale 10 punti, da 41 a 80 vale 9,75, da 20 a 40 vale 9,50; «Per il dipendente non valutato sarà attribuita la valutazione del livello di performance da 20 a 40». Su 30 punti la distanza massima tra due candidati è 1,5 punti, anche senza alcun dato sulle valutazioni.
+
 **Eccezione.** MAECI: solo il voto 100 vale il massimo (38 punti); 51% al massimo.
 
 ## 2. Laurea triennale = 0

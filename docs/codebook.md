@@ -11,6 +11,7 @@
 | perf_max, exp_max, titles_max | massimi di performance, esperienza e titoli/capacità culturali |
 | other_ordinary_max, other_ordinary_label | altri criteri dentro la base (solo Salute: test finale da 10 punti) |
 | other_ordinary_public_bank | `TRUE` se le domande del test sono estratte da banche dati pubblicate in anticipo. Salute: avviso del 7/8/2026, test online asincrono da qualsiasi postazione, finestra di 6 giorni, simulazione ripetibile, nessuna penalità |
+| (nota) | **Giustizia 2023** è una PEO del regime previgente (attribuzione della fascia economica superiore, Area III, CCNL 2016-2018 e Accordo 22/3/2023): è l'ultima annualità bandita dal DOG ed è codificata come Area Funzionari |
 | seniority_bonus_max | maggiorazione per mancata progressione da oltre 6 anni; **esclusa** dalla base |
 | title_main_max | massimo del titolo di studio principale |
 | diploma_pts | punti del diploma di scuola secondaria di secondo grado (titolo dei funzionari non laureati in servizio, ad esaurimento) |

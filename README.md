@@ -30,8 +30,11 @@ data/
   perf_incrocio_bandi.csv  fasce osservate tradotte nei punti che il bando assegna
 R/analisi.R                TPI e rete (tidyverse, igraph, ggraph): produce le figure
 scripts/00_build_dataset.py  ricostruzione dei CSV (richiede il foglio di lavoro non pubblicato)
+scripts/01_griglia_titoli.py griglia completa dei titoli dalle estrazioni dei bandi
 figure/                    figure prodotte da R/analisi.R
-sources/                   estremi degli atti usati (tipo, numero o protocollo, data)
+sources/fonti_bandi.csv    bandi, accordi e avvisi da cui sono presi i punteggi
+sources/fonti_performance.csv  documenti sulle valutazioni della performance
+sources/fonti_normative.csv  contratti, leggi e direttive richiamati
 docs/codebook.md           descrizione delle variabili e delle regole di costruzione
 docs/verifica_fonti.md     controlli svolti sulle fonti
 docs/scelte_di_analisi.md  regole dell'analisi (sterilizzazioni) con citazione degli atti
