@@ -11,6 +11,7 @@ library(tidyverse)
 library(igraph)
 library(ggraph)
 library(ggrepel)
+library(patchwork)
 
 dir.create("figure", showWarnings = FALSE)
 theme_set(theme_minimal(base_size = 12) +
@@ -98,41 +99,80 @@ g2 <- ggplot(comp, aes(x = quota, y = factor(ministry_label, levels = ordine), f
 ggsave("figure/02_composizione_base.png", g2, width = 8, height = 6, dpi = 300, bg = "white")
 
 # Figura 3: distribuzioni reali delle valutazioni x scaglioni dei bandi
-# Per ogni Ministero: quota di personale nelle fasce osservate compatibili con il
-# massimo dei punti del bando, e punti che il bando assegna a quelle fasce.
+# Ogni fascia di valutazione osservata e' tradotta nei punti che il bando le assegna.
+# Pannello sinistro: quota di dipendenti nelle fasce che valgono il massimo.
+# Pannello destro: come si distribuisce chi NON raggiunge il massimo, per punti
+# persi rispetto al massimo (calcolati sul centro della fascia di punti).
+# Lavoro escluso: le fasce FRD non sono convertibili nei punti del bando.
 inc <- read_csv("data/perf_incrocio_bandi.csv", show_col_types = FALSE)
-inc_sint <- inc |>
-  group_by(ministry_code) |>
-  summarise(
-    misura   = first(misura), anno = first(anno_dati), max_voto = first(perf_max_voto),
-    mappabile = all(!is.na(punti_bando_min)),
-    n_tot    = sum(n),
-    n_top    = if (mappabile) sum(n[punti_bando_max == max_voto]) else n[1],
-    pmin_top = if (mappabile) min(punti_bando_min[punti_bando_max == max_voto]) else NA_real_,
-    .groups  = "drop") |>
+inc_fasce <- inc |>
+  filter(!is.na(punti_bando_min)) |>
+  mutate(al_massimo = punti_bando_max == perf_max_voto,
+         punti_persi = perf_max_voto - (punti_bando_min + punti_bando_max) / 2,
+         classe = case_when(al_massimo ~ "massimo",
+                            punti_persi <= 3 ~ "da 1 a 3 punti in meno",
+                            punti_persi <= 10 ~ "da 4 a 10 punti in meno",
+                            TRUE ~ "oltre 10 punti in meno"))
+
+inc_sint <- inc_fasce |>
+  group_by(ministry_code, anno = anno_dati, max_voto = perf_max_voto) |>
+  summarise(n_tot = sum(n), n_top = sum(n[al_massimo]), .groups = "drop") |>
   mutate(quota = 100 * n_top / n_tot,
-         scarto = max_voto - pmin_top,
-         classe = case_when(!mappabile ~ "conversione nei punti del bando non determinabile",
-                            scarto == 0 ~ "fascia che vale esattamente il massimo",
-                            TRUE ~ "fascia che comprende il massimo e punteggi appena inferiori"),
-         classe = factor(classe, levels = c("fascia che vale esattamente il massimo",
-                                            "fascia che comprende il massimo e punteggi appena inferiori",
-                                            "conversione nei punti del bando non determinabile")),
-         etichetta = paste0(format(round(quota, 1), nsmall = 1, decimal.mark = ","), "%")) |>
+         n_resto = n_tot - n_top,
+         etichetta = paste0(trimws(format(round(quota, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
   left_join(proc |> select(ministry_code, ministry_label), by = "ministry_code") |>
-  mutate(ministry_label = paste0(ministry_label, " (", anno, ")"))
+  mutate(ministry_label = paste0(ministry_label, " (", anno, ")"),
+         ministry_label = reorder(ministry_label, quota))
 write_csv(inc_sint, "figure/performance_incrocio_sintesi.csv")
 
-g3 <- ggplot(inc_sint, aes(x = quota, y = reorder(ministry_label, quota), fill = classe)) +
-  geom_col(width = 0.7) +
-  geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", size = 3.6, fontface = "bold") +
-  scale_fill_manual(values = c("#1b4f72", "#7FA7CC", "#bdbdbd"), name = NULL, drop = FALSE) +
-  scale_x_continuous(limits = c(0, 100), expand = c(0, 0), labels = \(x) paste0(x, "%")) +
-  labs(title = "Quota di dipendenti che raggiunge il massimo dei punti di performance",
-       subtitle = "Ultima annualit\u00e0 pubblicata, tradotta negli scaglioni del bando di ciascun Ministero",
-       x = NULL, y = NULL) +
-  theme(legend.position = "bottom", legend.direction = "vertical", plot.margin = margin(5, 20, 5, 5))
-ggsave("figure/03_performance_concentrazione.png", g3, width = 8.5, height = 6.5, dpi = 300, bg = "white")
+inc_resto <- inc_fasce |>
+  filter(!al_massimo) |>
+  group_by(ministry_code, classe) |>
+  summarise(n = sum(n), .groups = "drop") |>
+  group_by(ministry_code) |>
+  mutate(quota_resto = 100 * n / sum(n)) |>
+  ungroup() |>
+  left_join(inc_sint |> select(ministry_code, ministry_label), by = "ministry_code") |>
+  mutate(classe = factor(classe, levels = c("oltre 10 punti in meno", "da 4 a 10 punti in meno",
+                                            "da 1 a 3 punti in meno")),
+         etichetta = if_else(quota_resto >= 12, paste0(round(quota_resto), "%"), ""))
+write_csv(inc_resto, "figure/performance_sotto_il_massimo.csv")
+
+grafico_perf <- function(base = 11) {
+  p_sx <- ggplot(inc_sint, aes(x = quota, y = ministry_label)) +
+    geom_col(width = 0.7, fill = "#1b4f72") +
+    geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", size = base / 3.4, fontface = "bold") +
+    scale_x_continuous(limits = c(0, 100), breaks = c(0, 50, 100), expand = c(0, 0),
+                       labels = \(x) paste0(x, "%")) +
+    labs(subtitle = "Dipendenti al massimo dei punti", x = NULL, y = NULL) +
+    theme_minimal(base_size = base) +
+    theme(panel.grid.major.y = element_blank(), plot.margin = margin(5, 30, 5, 5))
+  p_dx <- ggplot(inc_resto, aes(x = quota_resto, y = ministry_label, fill = classe)) +
+    geom_col(width = 0.7) +
+    geom_text(aes(label = etichetta), position = position_stack(vjust = 0.5),
+              colour = "white", size = base / 3.6, fontface = "bold") +
+    geom_text(data = inc_sint, aes(x = 101, y = ministry_label, label = paste0("n = ", n_resto)),
+              inherit.aes = FALSE, hjust = 0, size = base / 3.8, colour = "grey35") +
+    scale_fill_manual(values = c("oltre 10 punti in meno" = "#C2414F",
+                                 "da 4 a 10 punti in meno" = "#E39B5B",
+                                 "da 1 a 3 punti in meno" = "#7FA7CC"),
+                      breaks = c("da 1 a 3 punti in meno", "da 4 a 10 punti in meno", "oltre 10 punti in meno"),
+                      name = NULL) +
+    scale_x_continuous(limits = c(0, 122), breaks = c(0, 50, 100), expand = c(0, 0),
+                       labels = \(x) paste0(x, "%")) +
+    scale_y_discrete(drop = FALSE) +
+    labs(subtitle = "Chi non lo raggiunge: punti persi", x = NULL, y = NULL) +
+    theme_minimal(base_size = base) +
+    theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
+          legend.position = "bottom", legend.direction = "vertical")
+  p_sx | p_dx
+}
+
+g3 <- grafico_perf(11) +
+  plot_annotation(title = "Quanti dipendenti raggiungono il massimo dei punti di performance",
+                  subtitle = "Ultima annualit\u00e0 pubblicata, tradotta negli scaglioni del bando. Lavoro escluso: fasce non convertibili",
+                  caption = "Punti persi calcolati sul centro della fascia di punti che il bando assegna")
+ggsave("figure/03_performance_concentrazione.png", g3, width = 10, height = 6.5, dpi = 300, bg = "white")
 
 # -----------------------------------------------------------------------------
 # 2. Rete bipartita pesata Ministeri - titoli contendibili
@@ -230,8 +270,8 @@ ggsave("figure/slide_01_tpi.png", g1 + senza_titolo + labs(x = NULL) + theme(tex
        width = 7.4, height = 5.6, dpi = 300, bg = "white")
 ggsave("figure/slide_02_composizione.png", g2 + senza_titolo + theme(text = element_text(size = 13)),
        width = 7.2, height = 6.2, dpi = 300, bg = "white")
-ggsave("figure/slide_03_performance.png", g3 + senza_titolo + theme(text = element_text(size = 13)),
-       width = 7.4, height = 5.7, dpi = 300, bg = "white")
+ggsave("figure/slide_03_performance.png", grafico_perf(13),
+       width = 9.6, height = 6.2, dpi = 300, bg = "white")
 ggsave("figure/slide_04_rete.png", g4 + senza_titolo, width = 10, height = 7.7, dpi = 300, bg = "white")
 ggsave("figure/slide_05_premio.png", g5 + senza_titolo + labs(x = "Premio medio (punti su base 100)") + theme(text = element_text(size = 14)),
        width = 8, height = 6, dpi = 300, bg = "white")

@@ -1,0 +1,14 @@
+ministry_code,classe,n,quota_resto,ministry_label,etichetta
+INT,da 1 a 3 punti in meno,891,98.45303867403315,Interno (2022),98%
+INT,oltre 10 punti in meno,14,1.5469613259668509,Interno (2022),
+MAECI,da 4 a 10 punti in meno,630,77.77777777777777,Esteri (2024),78%
+MAECI,oltre 10 punti in meno,180,22.22222222222222,Esteri (2024),22%
+MASAF,da 4 a 10 punti in meno,73,73,Agricoltura (2020),73%
+MASAF,oltre 10 punti in meno,27,27,Agricoltura (2020),27%
+MASE,oltre 10 punti in meno,79,100,Ambiente (2024),100%
+MEF,da 4 a 10 punti in meno,57,100,Economia (2024),100%
+MIMIT,oltre 10 punti in meno,7,100,Imprese e made in Italy (2024),100%
+MIT,da 4 a 10 punti in meno,118,100,Infrastrutture e trasporti (2024),100%
+MUR,da 4 a 10 punti in meno,5,83.33333333333333,Università e ricerca (2023),83%
+MUR,oltre 10 punti in meno,1,16.666666666666668,Università e ricerca (2023),17%
+SAL,oltre 10 punti in meno,14,100,Salute (2024),100%
