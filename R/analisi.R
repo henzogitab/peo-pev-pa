@@ -52,16 +52,17 @@ tpi <- procedure_peo |>
     step3_tpi    = 100 * exp_max / (exp_max + c_peo + other_ordinary_max)
   )
 
-# Seconda sterilizzazione: quota dei punti per i titoli gia' assegnata
-# al titolo di accesso (triennale) e alla formazione obbligatoria (MAECI)
-peso_titolo_accesso <- procedure_peo |>
-  mutate(quota_titoli_sterilizzata = 100 * (triennale_pt + maeci_sterilizzata_pt) / titoli_max,
-         # scenario per i funzionari non laureati (ad esaurimento): titolo di accesso = diploma
-         quota_con_diploma = 100 * (diploma_pt + maeci_sterilizzata_pt) / titoli_max)
-peso_titolo_accesso |>
+# Seconda sterilizzazione: quota dei punti per i titoli che resta contendibile.
+# Analisi: la laurea triennale (titolo di accesso) vale 0, come la formazione
+# obbligatoria al MAECI. Scenario per i funzionari non laureati ancora in
+# servizio (ad esaurimento): il titolo di accesso e' il diploma.
+titoli_contendibili <- procedure_peo |>
+  mutate(quota_contendibile = 100 * (titoli_max - triennale_pt - maeci_sterilizzata_pt) / titoli_max,
+         quota_contendibile_diploma = 100 * (titoli_max - diploma_pt - maeci_sterilizzata_pt) / titoli_max)
+titoli_contendibili |>
   select(ministry_code, titoli_max, diploma_pt, triennale_pt, maeci_sterilizzata_pt,
-         quota_titoli_sterilizzata, quota_con_diploma) |>
-  arrange(quota_titoli_sterilizzata) |>
+         quota_contendibile, quota_contendibile_diploma) |>
+  arrange(desc(quota_contendibile)) |>
   print(n = Inf)
 
 tpi |>
@@ -93,57 +94,49 @@ g1 <- ggplot(tpi_long, aes(x = peso, y = factor(ministry_label, levels = ordine_
   theme(legend.position = "top")
 ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = "white")
 
-# Figura 6: i soli punti per i titoli. Per ogni Ministero il massimo dei titoli
-# previsto dal bando (= 100%) e' diviso tra titoli contendibili e punti gia'
-# assegnati a tutti (laurea triennale; formazione obbligatoria al MAECI).
-titoli_per_ministero <- peso_titolo_accesso |>
+# Figura 6: quota dei punti titoli contendibile. Ogni barra = punti titoli del bando.
+# Blu: contendibili con la triennale come titolo di accesso (etichetta nera).
+# Azzurro: contendibili in piu' se il titolo di accesso e' il diploma (etichetta grigia).
+# Grigio: punti che hanno gia' tutti.
+titoli_per_ministero <- titoli_contendibili |>
   transmute(ministry_label = paste0(ministry_label, " (", titoli_max, " pt)"),
-            quota_titoli_sterilizzata, quota_con_diploma,
-            `Titoli contendibili` = c_peo,
-            `Laurea triennale (titolo di accesso)` = triennale_pt,
-            `Formazione obbligatoria (solo MAECI)` = maeci_sterilizzata_pt,
-            titoli_max) |>
-  pivot_longer(-c(ministry_label, quota_titoli_sterilizzata, quota_con_diploma, titoli_max),
+            quota_contendibile, quota_contendibile_diploma, titoli_max,
+            `Contendibili (triennale = 0)` = titoli_max - triennale_pt - maeci_sterilizzata_pt,
+            `Contendibili in più se il titolo di accesso è il diploma` = triennale_pt - diploma_pt,
+            `Già assegnati a tutti` = diploma_pt + maeci_sterilizzata_pt) |>
+  pivot_longer(-c(ministry_label, quota_contendibile, quota_contendibile_diploma, titoli_max),
                names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / titoli_max,
-         componente = factor(componente, levels = c("Formazione obbligatoria (solo MAECI)",
-                                                    "Laurea triennale (titolo di accesso)",
-                                                    "Titoli contendibili")))
+         componente = factor(componente, levels = c("Già assegnati a tutti",
+                                                    "Contendibili in più se il titolo di accesso è il diploma",
+                                                    "Contendibili (triennale = 0)")))
 
 ordine_ministeri_per_titoli <- titoli_per_ministero |>
-  distinct(ministry_label, quota_titoli_sterilizzata) |>
-  arrange(desc(quota_titoli_sterilizzata)) |>
+  distinct(ministry_label, quota_contendibile) |>
+  arrange(quota_contendibile) |>
   pull(ministry_label)
 
 etichette_titoli <- titoli_per_ministero |>
-  distinct(ministry_label, quota_titoli_sterilizzata, quota_con_diploma) |>
-  mutate(confine_diploma = 100 - quota_con_diploma,
-         etichetta = paste0(round(quota_titoli_sterilizzata), "%"),
-         etichetta_diploma = paste0(round(quota_con_diploma), "%"),
-         scenario = "Con il diploma come titolo di accesso (funzionari non laureati)")
+  distinct(ministry_label, quota_contendibile, quota_contendibile_diploma)
 
 g6 <- ggplot(titoli_per_ministero, aes(x = quota, y = factor(ministry_label, levels = ordine_ministeri_per_titoli))) +
   geom_col(aes(fill = componente), width = 0.75) +
-  geom_text(data = etichette_titoli, aes(x = 98.5, label = etichetta),
-            hjust = 1, size = 3.6, fontface = "bold", colour = "black") +
-  geom_point(data = etichette_titoli, aes(x = confine_diploma, shape = scenario),
-             size = 5.5, colour = "black") +
-  geom_text(data = etichette_titoli, aes(x = confine_diploma, label = etichetta_diploma),
-            hjust = -0.3, size = 3.2, colour = "grey25") +
-  scale_shape_manual(values = c("Con il diploma come titolo di accesso (funzionari non laureati)" = "|"),
-                     name = NULL) +
-  scale_fill_manual(values = c("Titoli contendibili" = "#4c78a8",
-                               "Laurea triennale (titolo di accesso)" = "#bdbdbd",
-                               "Formazione obbligatoria (solo MAECI)" = "#8c8c8c"),
-                    breaks = c("Titoli contendibili", "Laurea triennale (titolo di accesso)",
-                               "Formazione obbligatoria (solo MAECI)"),
+  geom_text(data = etichette_titoli, aes(x = quota_contendibile, label = paste0(round(quota_contendibile), "%")),
+            hjust = 1.15, size = 3.6, fontface = "bold", colour = "black") +
+  geom_text(data = etichette_titoli, aes(x = quota_contendibile_diploma, label = paste0(round(quota_contendibile_diploma), "%")),
+            hjust = -0.2, size = 3.4, fontface = "bold", colour = "grey45") +
+  scale_fill_manual(values = c("Contendibili (triennale = 0)" = "#4c78a8",
+                               "Contendibili in più se il titolo di accesso è il diploma" = "#a9c4e2",
+                               "Già assegnati a tutti" = "#e6e6e6"),
+                    breaks = c("Contendibili (triennale = 0)",
+                               "Contendibili in più se il titolo di accesso è il diploma",
+                               "Già assegnati a tutti"),
                     name = NULL) +
   scale_x_continuous(labels = \(x) paste0(x, "%"), expand = c(0, 0)) +
-  labs(title = "Quanto dei punti per i titoli \u00e8 davvero contendibile",
-       subtitle = "Punti titoli del bando = 100%. Grigio: gi\u00e0 assegnati con la triennale (% a destra). Tacca: con il diploma",
+  labs(title = "Quanto dei punti per i titoli è davvero contendibile",
+       subtitle = "Punti titoli del bando = 100%. In nero con la triennale come titolo di accesso, in grigio con il diploma",
        x = NULL, y = NULL) +
-  theme(legend.position = "bottom", legend.direction = "vertical", legend.box = "vertical",
-        legend.box.just = "left", plot.margin = margin(5, 15, 5, 5))
+  theme(legend.position = "bottom", legend.direction = "vertical", plot.margin = margin(5, 15, 5, 5))
 ggsave("figure/06_titoli_contendibili.png", g6, width = 8, height = 6, dpi = 300, bg = "white")
 
 # Figura 2: composizione della base ordinaria (perche' il TPI sale)
