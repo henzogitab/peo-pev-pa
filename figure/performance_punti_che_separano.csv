@@ -1,0 +1,11 @@
+ministry_code,punti_di_distanza,ministry_label
+INT,0,Interno (2022)
+MAECI,8,Esteri (2024)
+MASAF,2,Agricoltura (2020)
+MASE,2,Ambiente (2024)
+MEF,1,Economia (2024)
+MIMIT,4,Imprese e made in Italy (2024)
+MIT,0,Infrastrutture e trasporti (2024)
+MUR,8,Università e ricerca (2023)
+SAL,6,Salute (2024)
+TUR,0,Turismo (2024)
