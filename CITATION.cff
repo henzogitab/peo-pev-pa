@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Se usi questo dataset, citalo come indicato qui sotto. / If you use this dataset, please cite it as below."
 type: dataset
-title: "Progressioni economiche e tra le aree nei Ministeri italiani: criteri dei bandi (PEO e PEV) e peso dell'anzianità"
+title: "Progressioni economiche e tra le aree nei Ministeri italiani: criteri dei bandi (PEO e PEV)"
 version: 2.0.0
 date-released: 2026-12-18
 authors:
@@ -17,10 +17,7 @@ abstract: >-
   economiche all'interno delle aree (PEO; aree Operatori, Assistenti e Funzionari,
   2021-2026; 106 record) e progressioni tra le aree (PEV; 119 profili, 2023-2026),
   con fasce di performance, regole di anzianità, titoli, prove e altri criteri,
-  ciascuno collegato all'atto, all'articolo e alla pagina. Include un'analisi
-  dell'Area Funzionari con distribuzioni aggregate delle valutazioni della
-  performance e codice R per il Tenure Power Index e la rete bipartita
-  Ministeri-titoli.
+  ciascuno collegato all'atto, all'articolo e alla pagina.
 keywords:
   - pubblico impiego
   - progressioni economiche

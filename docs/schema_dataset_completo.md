@@ -5,7 +5,7 @@ Cartella `data/completo/`. Contiene tutte le progressioni dei Ministeri presenti
 - **PEO**: progressioni economiche all'interno delle aree (differenziali stipendiali e, prima del CCNL 2019-21, fasce retributive). Aree Operatori, Assistenti e Funzionari.
 - **PEV**: progressioni tra le aree (Operatori → Assistenti, Assistenti → Funzionari, Funzionari → Elevate professionalità), in regime transitorio (art. 18, c. 6, CCNL 2019-21) o a regime (art. 52, c. 1-bis, d.lgs. 165/2001).
 
-I file sono generati da `scripts/02_dataset_completo.py`. Le cartelle `data/` (file nella radice) e `R/analisi.R` restano quelle dell'analisi sui Funzionari (v1.x) e non cambiano.
+I file sono generati da `scripts/02_dataset_completo.py`.
 
 Nessun valore è ricostruito per analogia. Se un atto non è disponibile, i campi restano vuoti e lo stato lo segnala.
 

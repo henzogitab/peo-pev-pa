@@ -1,5 +1,10 @@
 # Changelog
 
+## [Non rilasciato]
+Repository solo dati.
+- Rimossi il codice R, le figure e i file dell'analisi sull'Area Funzionari (`R/`, `figure/`, CSV nella radice di `data/`, `docs/codebook.md`, `docs/scelte_di_analisi.md`, `sources/fonti_bandi.csv`, `sources/fonti_performance.csv`). Restano nelle versioni 1.0.0-2.0.0 su Zenodo.
+- README, CITATION e metadati Zenodo descrivono solo il dataset.
+
 ## [2.0.0] - 2026-12-18
 Dataset completo: tutte le PEO e le PEV dei 15 Ministeri, tutte le aree.
 - Nuova cartella `data/completo/`: 106 record PEO (35 procedure, 2021-2026, aree Operatori, Assistenti, Funzionari) e 119 profili PEV (32 procedure, 2023-2026, compresi gli accessi alle Elevate professionalità), in tabelle collegate per performance, esperienza, titoli, prove, percorsi di accesso e altri criteri. Ogni regola cita l'atto, la pagina e l'articolo.
