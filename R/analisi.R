@@ -195,12 +195,9 @@ g2 <- ggplot(composizione_base, aes(x = quota, y = factor(ministry_label, levels
   theme(legend.position = "bottom", legend.direction = "vertical")
 ggsave("figure/02_composizione_base.png", g2, width = 8, height = 6, dpi = 300, bg = "white")
 
-# Figura 3: distribuzioni reali delle valutazioni x scaglioni dei bandi
-# Ogni fascia di valutazione osservata e' tradotta nei punti che il bando le assegna.
-# Pannello sinistro: quota di dipendenti nelle fasce che valgono il massimo.
-# Pannello destro: come si distribuisce chi NON raggiunge il massimo, per punti
-# persi rispetto al massimo (calcolati sul centro della fascia di punti).
-# Lavoro escluso: le fasce FRD non sono convertibili nei punti del bando.
+# Figura 3: quota di dipendenti al massimo dei punti di performance
+# Ogni fascia di valutazione pubblicata e' gia' tradotta nei punti che il bando le
+# assegna (data/perf_incrocio_bandi.csv). Lavoro escluso: fasce non convertibili.
 fasce_valutazione <- read_csv("data/perf_incrocio_bandi.csv", show_col_types = FALSE) |>
   rename(dipendenti = n, punti_massimi = perf_max_voto) |>
   filter(!is.na(punti_bando_max)) |>
@@ -211,70 +208,25 @@ valutazioni_per_ministero <- fasce_valutazione |>
   summarise(quota_al_massimo = 100 * sum(dipendenti[fascia_al_massimo]) / sum(dipendenti),
             .groups = "drop")
 
-# Per il grafico: numero di chi resta sotto il massimo, etichette, nome del Ministero
+# Per il grafico: etichette e nome del Ministero
 valutazioni_per_ministero <- valutazioni_per_ministero |>
-  left_join(fasce_valutazione |> group_by(ministry_code) |>
-              summarise(n_resto = sum(dipendenti[!fascia_al_massimo])), by = "ministry_code") |>
   mutate(etichetta = paste0(trimws(format(round(quota_al_massimo, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
   left_join(procedure_peo |> select(ministry_code, ministry_label), by = "ministry_code") |>
   mutate(ministry_label = paste0(ministry_label, " (", anno, ")"),
          ministry_label = reorder(ministry_label, quota_al_massimo))
 write_csv(valutazioni_per_ministero, "figure/performance_incrocio_sintesi.csv")
 
-# Incrocio: ogni fascia pubblicata, con la quota di dipendenti e i punti che il bando le da'
-incrocio_fasce_punti <- fasce_valutazione |>
-  group_by(ministry_code) |>
-  mutate(quota_dipendenti = 100 * dipendenti / sum(dipendenti)) |>
-  ungroup() |>
-  mutate(punti_persi = punti_massimi - (punti_bando_min + punti_bando_max) / 2,
-         classe = case_when(fascia_al_massimo ~ "comprende il massimo",
-                            punti_persi <= 3 ~ "da 1 a 3 punti in meno",
-                            punti_persi <= 10 ~ "da 4 a 10 punti in meno",
-                            TRUE ~ "oltre 10 punti in meno"),
-         classe = factor(classe, levels = c("comprende il massimo", "da 1 a 3 punti in meno",
-                                            "da 4 a 10 punti in meno", "oltre 10 punti in meno")),
-         punti_bando = if_else(punti_bando_min == punti_bando_max,
-                               format(punti_bando_max, decimal.mark = ",", drop0trailing = TRUE),
-                               paste0(format(punti_bando_min, decimal.mark = ",", drop0trailing = TRUE), "\u2013",
-                                      format(punti_bando_max, decimal.mark = ",", drop0trailing = TRUE))),
-         etichetta = if_else(quota_dipendenti >= 45,
-                             paste0(fascia_osservata, " \u2192 ", punti_bando, "/", punti_massimi), "")) |>
-  left_join(valutazioni_per_ministero |> select(ministry_code, ministry_label), by = "ministry_code")
-write_csv(incrocio_fasce_punti, "figure/performance_incrocio_fasce_punti.csv")
+grafico_performance <- ggplot(valutazioni_per_ministero, aes(x = quota_al_massimo, y = ministry_label)) +
+  geom_col(fill = "#1b4f72") +
+  geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", fontface = "bold") +
+  scale_x_continuous(limits = c(0, 100), labels = \(x) paste0(x, "%"), expand = c(0, 0)) +
+  labs(x = "Dipendenti al massimo dei punti di performance", y = NULL) +
+  theme_minimal(base_size = 14) +
+  theme(panel.grid.major.y = element_blank(), plot.margin = margin(5, 20, 5, 5))
 
-grafico_perf <- function(base = 11) {
-  p_sx <- ggplot(valutazioni_per_ministero, aes(x = quota_al_massimo, y = ministry_label)) +
-    geom_col(width = 0.7, fill = "#1b4f72") +
-    geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", size = base / 3.4, fontface = "bold") +
-    scale_x_continuous(limits = c(0, 100), breaks = c(0, 50, 100), expand = c(0, 0),
-                       labels = \(x) paste0(x, "%")) +
-    labs(subtitle = "Dipendenti al massimo dei punti", x = NULL, y = NULL) +
-    theme_minimal(base_size = base) +
-    theme(panel.grid.major.y = element_blank(), plot.margin = margin(5, 30, 5, 5))
-  p_dx <- ggplot(incrocio_fasce_punti, aes(x = quota_dipendenti, y = ministry_label, fill = classe,
-                                            group = ordine_fascia)) +
-    geom_col(width = 0.7, position = position_stack(reverse = TRUE), colour = "white", linewidth = 0.3) +
-    geom_text(aes(label = etichetta), position = position_stack(vjust = 0.5, reverse = TRUE),
-              colour = "white", size = base / 3.8, fontface = "bold") +
-    scale_fill_manual(values = c("comprende il massimo" = "#1b4f72",
-                                 "da 1 a 3 punti in meno" = "#7FA7CC",
-                                 "da 4 a 10 punti in meno" = "#E39B5B",
-                                 "oltre 10 punti in meno" = "#C2414F"),
-                      name = "Punti che il bando d\u00e0 alla fascia") +
-    scale_x_continuous(limits = c(0, 100.5), breaks = c(0, 50, 100), expand = c(0, 0),
-                       labels = \(x) paste0(x, "%")) +
-    scale_y_discrete(drop = FALSE) +
-    labs(subtitle = "Fasce pubblicate \u2192 punti del bando", x = NULL, y = NULL) +
-    theme_minimal(base_size = base) +
-    theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
-          legend.position = "bottom", legend.direction = "vertical")
-  p_sx | p_dx
-}
-
-g3 <- grafico_perf(11) +
-  plot_annotation(title = "Quanti dipendenti raggiungono il massimo dei punti di performance",
-                  subtitle = "Ultima annualit\u00e0 pubblicata, tradotta negli scaglioni del bando. Lavoro escluso: fasce non convertibili",
-                  caption = "Punti persi calcolati sul centro della fascia di punti che il bando assegna")
+g3 <- grafico_performance +
+  labs(title = "Quanti dipendenti raggiungono il massimo dei punti di performance",
+       subtitle = "Ultima annualit\u00e0 pubblicata, tradotta negli scaglioni del bando. Lavoro escluso: fasce non convertibili")
 ggsave("figure/03_performance_concentrazione.png", g3, width = 10, height = 6.5, dpi = 300, bg = "white")
 
 # Prova di robustezza: la media triennale dei bandi
@@ -432,7 +384,7 @@ ggsave("figure/slide_01_tpi.png", g1 + senza_titolo + labs(x = NULL) + theme(tex
        width = 7.4, height = 5.6, dpi = 300, bg = "white")
 ggsave("figure/slide_02_composizione.png", g2 + senza_titolo + theme(text = element_text(size = 13)),
        width = 7.2, height = 6.2, dpi = 300, bg = "white")
-ggsave("figure/slide_03_performance.png", grafico_perf(13),
+ggsave("figure/slide_03_performance.png", grafico_performance,
        width = 9.6, height = 6.2, dpi = 300, bg = "white")
 ggsave("figure/slide_04_rete.png", g4 + senza_titolo, width = 10, height = 7.7, dpi = 300, bg = "white")
 ggsave("figure/slide_05_premio.png", g5 + senza_titolo + labs(x = "Premio medio (punti su base 100)") + theme(text = element_text(size = 14)),
