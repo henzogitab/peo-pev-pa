@@ -59,13 +59,15 @@ tpi <- procedure_peo |>
   )
 
 
-# Seconda sterilizzazione: quota dei punti per i titoli che resta contendibile.
+# Seconda neutralizzazione: quota dei punti per i titoli che resta contendibile.
 # Analisi: la laurea triennale (titolo di accesso) vale 0, come la formazione
 # obbligatoria al MAECI. Scenario per i funzionari non laureati ancora in
 # servizio (ad esaurimento): il titolo di accesso e' il diploma.
+# procedure_peo: punti dei bandi (data/peo_procedure.csv)
 titoli_contendibili <- procedure_peo |>
-  mutate(quota_contendibile = 100 * (titoli_max - triennale_pt - maeci_neutralizzata_pt) / titoli_max,
-         quota_contendibile_diploma = 100 * (titoli_max - diploma_pt - maeci_neutralizzata_pt) / titoli_max)
+  mutate(quota_contendibile = 100 * (titoli_max - triennale_pt - maeci_neutralizzata_pt) / titoli_max)
+titoli_contendibili <- titoli_contendibili |>
+  mutate(quota_contendibile_diploma = 100 * (titoli_max - diploma_pt - maeci_neutralizzata_pt) / titoli_max)
 titoli_contendibili |>
   select(ministry_code, titoli_max, diploma_pt, triennale_pt, maeci_neutralizzata_pt,
          quota_contendibile, quota_contendibile_diploma) |>
