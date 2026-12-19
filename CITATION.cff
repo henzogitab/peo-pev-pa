@@ -17,7 +17,9 @@ abstract: >-
   economiche all'interno delle aree (PEO; aree Operatori, Assistenti e Funzionari,
   2021-2026; 106 record) e progressioni tra le aree (PEV; 119 profili, 2023-2026),
   con fasce di performance, regole di anzianità, titoli, prove e altri criteri,
-  ciascuno collegato all'atto, all'articolo e alla pagina.
+  ciascuno collegato all'atto, all'articolo e alla pagina. Include i dati e il
+  codice R di un'analisi dell'Area Funzionari (Tenure Power Index e rete
+  bipartita Ministeri-titoli).
 keywords:
   - pubblico impiego
   - progressioni economiche

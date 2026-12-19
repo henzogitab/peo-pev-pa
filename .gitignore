@@ -14,3 +14,5 @@ Thumbs.db
 *.pdf
 *.docx
 *.xlsx
+# prodotti finiti: grafici generati da R/analisi.R
+figure/

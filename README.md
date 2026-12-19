@@ -9,7 +9,9 @@ Dataset dei **criteri di punteggio** delle progressioni del personale non dirige
 
 Ogni regola (fasce di performance, anzianità, titoli, prove, altri criteri) è collegata all'atto, all'articolo e alla pagina da cui proviene.
 
-> **English summary.** A dataset of the scoring rules of career progressions for non-managerial staff in 15 Italian ministries, as written in collective agreements and calls: within-grade pay progressions (PEO; Operators, Assistants and Officers grades, 2021-2026; 106 records, 35 procedures) and between-grade progressions (PEV; 119 profiles, 32 procedures, 2023-2026). Each rule (performance bands, seniority, qualifications, tests, other criteria) is linked to the act, article and page it comes from. Data in `data/completo/` (CSV, UTF-8), schema in `docs/schema_dataset_completo.md`. Data: CC BY 4.0; scripts: MIT.
+Il repository contiene anche i dati e il codice R di un'analisi sull'**Area Funzionari**: il peso reale dell'anzianità di servizio nelle PEO (*Tenure Power Index*). I grafici non sono inclusi: si rigenerano con lo script R.
+
+> **English summary.** A dataset of the scoring rules of career progressions for non-managerial staff in 15 Italian ministries, as written in collective agreements and calls: within-grade pay progressions (PEO; Operators, Assistants and Officers grades, 2021-2026; 106 records, 35 procedures) and between-grade progressions (PEV; 119 profiles, 32 procedures, 2023-2026). Each rule (performance bands, seniority, qualifications, tests, other criteria) is linked to the act, article and page it comes from. The repository also includes the data and R code of an analysis of the *Funzionari* (Officers) grade: the effective weight of seniority (*Tenure Power Index*) rises from 26-40% on paper to 74-95%. Data in `data/` (CSV, UTF-8), schema in `docs/schema_dataset_completo.md`. Data: CC BY 4.0; code: MIT.
 
 ## Copertura
 
@@ -49,11 +51,25 @@ data/completo/
   pev_titoli.csv, pev_esperienza.csv, pev_performance.csv, pev_prove.csv, pev_altri_criteri.csv
   fonti_atti.csv             112 atti citati con gli estremi e lo stato di verifica
   copertura.csv              una riga per procedura
-docs/schema_dataset_completo.md  schema, vocabolari, lacune note
+data/                      ANALISI AREA FUNZIONARI
+  peo_procedure.csv          15 righe: pesi dei bandi, punti di diploma, triennale e magistrale, punti contendibili
+  peo_titoli_griglia.csv     griglia completa dei titoli di ogni bando
+  peo_titoli_archi.csv       archi Ministero -> categoria di titolo, con premio normalizzato su base 100
+  categorie_titoli.csv       categorie canoniche di titolo
+  perf_distribuzioni.csv     distribuzioni aggregate delle valutazioni individuali
+  perf_sintesi.csv           quota di personale nella fascia alta, per coorte
+  perf_incrocio_bandi.csv    fasce osservate tradotte nei punti che il bando assegna
+  salute_graduatoria_funz_2025.csv  punteggi reali dei 510 candidati della PEO Funzionari Salute 2025
+R/analisi.R                TPI e rete (tidyverse, igraph, ggraph); scrive i grafici in figure/
+scripts/                   script Python di costruzione dei CSV (richiedono le estrazioni di lavoro, non pubblicate)
+docs/schema_dataset_completo.md  schema del dataset completo, vocabolari, lacune note
+docs/codebook.md           variabili dell'analisi Funzionari
+docs/scelte_di_analisi.md  regole dell'analisi (neutralizzazioni) con citazione degli atti
 docs/verifica_fonti.md     controlli e correzioni sulle fonti
+sources/fonti_bandi.csv    atti usati per l'analisi Funzionari
+sources/fonti_performance.csv  documenti sulle valutazioni della performance
 sources/fonti_normative.csv  contratti, leggi e direttive richiamati
 sources/documenti_cartella.txt  elenco dei documenti del corpus (testo integrale)
-scripts/                   script Python di costruzione dei CSV (richiedono le estrazioni di lavoro, non pubblicate)
 ```
 
 I CSV sono in UTF-8 e hanno l'intestazione alla prima riga. Gli atti sono citati con gli estremi (numero, protocollo, data), senza URL.
@@ -64,6 +80,34 @@ I CSV sono in UTF-8 e hanno l'intestazione alla prima riga. Gli atti sono citati
 - **Fedeltà all'atto:** i punteggi sono quelli dei bandi e degli accordi, comprese le maggiorazioni. Nessun valore è ricostruito per analogia: dove l'atto manca, i campi restano vuoti e `extraction_status` lo segnala.
 - **Provenienza:** ogni regola indica l'atto (`source_id`), la pagina e l'articolo o la tabella.
 
+## Analisi Area Funzionari
+
+### Domande di ricerca
+
+1. **Quanto pesa davvero l'anzianità?** Il CCNL fissa un tetto del 40% all'esperienza professionale. Il peso reale si stima con il *Tenure Power Index* (TPI): si correggono i pesi dei bandi per (a) la compressione empirica delle valutazioni della performance e (b) la quota dei titoli assorbita dalla laurea triennale, titolo d'accesso all'area.
+2. **Quali titoli oltre la triennale vengono premiati, e con quale intensità?** Lo mostra una rete bipartita pesata Ministeri-titoli.
+
+### Come riprodurre
+
+```r
+# dalla cartella principale del repository
+install.packages(c("tidyverse", "igraph", "ggraph", "ggrepel", "patchwork"))
+source("R/analisi.R")   # i grafici vengono scritti in figure/
+```
+
+### Regole principali
+
+- **Perimetro:** PEO dell'Area Funzionari, ultima annualità per Ministero. Le sottostrutture con griglia identica sono unificate: Agricoltura/ICQRF e Difesa/Agenzia Industrie Difesa.
+- **Base ordinaria:** somma di performance, esperienza, titoli e altri criteri ordinari. È esclusa la maggiorazione per mancata progressione da oltre sei anni.
+- **Titoli contendibili:** la laurea triennale è il titolo d'accesso e vale come zero. Sono contendibili tutti i punti dei titoli superiori o ulteriori. Questa è una scelta di analisi: il dataset riporta i punti come da bando. La formazione MAECI è considerata sterilizzata: la sua soglia massima (30 ore) sta sotto l'obbligo di 40 ore annue fissato dalla direttiva del Ministro per la PA del 14 gennaio 2025.
+- **TPI:** `esperienza / (esperienza + punti titolo contendibili + altri criteri ordinari)`. La performance esce dal denominatore perché la quasi totalità del personale ottiene il massimo dei punti o un valore molto vicino (vedi `perf_incrocio_bandi.csv`). Dettagli e citazioni in `docs/scelte_di_analisi.md`.
+
+### Limiti
+
+- Distribuzioni della performance disponibili per 11 Ministeri su 15. Le misure non sono omogenee: punteggi, giudizi, fasce di merito, percettori di premi. Il MASAF ha solo il dato 2020; per il MIT la conversione dalla scala su 100 a quella su 25 è un'ipotesi; per il Lavoro le fasce non sono convertibili nella scala del bando.
+- I dati sulle valutazioni sono annuali, mentre i bandi usano la media di tre anni: l'incrocio è quindi una stima prudente della compressione.
+- Anche l'esperienza ha un massimo che non tutti raggiungono: il TPI misura il peso relativo dei criteri, non il punteggio dei singoli candidati.
+
 Segnalazioni e correzioni: aprire una *issue*.
 
 ## Citazione
@@ -72,4 +116,4 @@ Vedi `CITATION.cff` (pulsante «Cite this repository» su GitHub). DOI Zenodo (t
 
 ## Licenze
 
-Dati e fonti: [CC BY 4.0](LICENSE-DATA.md). Script: [MIT](LICENSE).
+Dati e fonti: [CC BY 4.0](LICENSE-DATA.md). Codice: [MIT](LICENSE).

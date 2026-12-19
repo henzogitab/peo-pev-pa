@@ -1,7 +1,7 @@
 {
   "title": "Progressioni economiche e tra le aree nei Ministeri italiani: criteri dei bandi (PEO e PEV)",
   "upload_type": "dataset",
-  "description": "Dataset dei criteri di punteggio delle progressioni del personale non dirigente di 15 Ministeri italiani: progressioni economiche all'interno delle aree (PEO, aree Operatori, Assistenti e Funzionari, 2021-2026) e progressioni tra le aree (PEV, 2023-2026), con fasce di performance, anzianità, titoli, prove e altri criteri collegati agli atti.",
+  "description": "Dataset dei criteri di punteggio delle progressioni del personale non dirigente di 15 Ministeri italiani: progressioni economiche all'interno delle aree (PEO, aree Operatori, Assistenti e Funzionari, 2021-2026) e progressioni tra le aree (PEV, 2023-2026), con fasce di performance, anzianità, titoli, prove e altri criteri collegati agli atti. Include i dati e il codice R di un'analisi dell'Area Funzionari (Tenure Power Index e rete bipartita Ministeri-titoli).",
   "creators": [
     {
       "name": "Ramella, Enzo",

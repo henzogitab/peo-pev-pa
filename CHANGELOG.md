@@ -1,9 +1,9 @@
 # Changelog
 
 ## [Non rilasciato]
-Repository solo dati.
-- Rimossi il codice R, le figure e i file dell'analisi sull'Area Funzionari (`R/`, `figure/`, CSV nella radice di `data/`, `docs/codebook.md`, `docs/scelte_di_analisi.md`, `sources/fonti_bandi.csv`, `sources/fonti_performance.csv`). Restano nelle versioni 1.0.0-2.0.0 su Zenodo.
-- README, CITATION e metadati Zenodo descrivono solo il dataset.
+- Il repository contiene il materiale di base (dati, codice R e Python, documentazione, fonti), non i prodotti finiti: i grafici (`figure/`) non sono più versionati e si rigenerano con `R/analisi.R`.
+- Codice R: nomi delle variabili in italiano e piu' esplicativi (`fasce_valutazione`, `fascia_al_massimo`, `dipendenti`, `maeci_neutralizzata_pt`); grafico della performance con la sola quota di dipendenti al massimo dei punti.
+- README, CITATION e metadati Zenodo: titolo senza riferimento all'analisi; l'analisi Funzionari e' descritta come parte del materiale.
 
 ## [2.0.0] - 2026-12-18
 Dataset completo: tutte le PEO e le PEV dei 15 Ministeri, tutte le aree.

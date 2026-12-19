@@ -1,0 +1,152 @@
+ministry_code,title_rule_id,gruppo,title_level,titolo,punti,tetto_gruppo,conteggio,riferimento,note
+DIF,DIF-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,40.0,45.0,best_title,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)",
+DIF,DIF-PEO-2025-FUN-T-2,principale,bachelor,Laurea triennale coerente,42.0,45.0,best_title,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)",
+DIF,DIF-PEO-2025-FUN-T-3,principale,master_degree,Laurea magistrale/specialistica/VO coerente,44.0,45.0,best_title,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)",
+DIF,DIF-PEO-2025-FUN-T-4,ulteriore,postgraduate_master,Master I livello o corso annuale,0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-5,ulteriore,professional_license,Abilitazione non universitaria,0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-6,ulteriore,doctorate,"Master II, dottorato o specializzazione",0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+DIF,DIF-PEO-2025-FUN-T-7,ulteriore,professional_license,Abilitazione post-lauream,0.25,0.5,one_per_type,"Bando 2026 prot. 0078616, Allegato C1, sezione B (identica al bando 2025)","Due sottotetti da 0,50; massimo complessivo della componente titoli 45."
+GIU,GIU-PEO-2023-FUN-T-01,principale,elementary,Licenza elementare,10.0,27.0,best_title,Titoli principali,
+GIU,GIU-PEO-2023-FUN-T-02,principale,middle_school,Diploma di scuola secondaria di primo grado,15.0,27.0,best_title,Titoli principali,
+GIU,GIU-PEO-2023-FUN-T-03,principale,professional_qualification,Qualifica professionale triennale,17.0,27.0,best_title,Titoli principali,
+GIU,GIU-PEO-2023-FUN-T-04,principale,upper_secondary,Diploma di scuola secondaria superiore quadriennale o quinquennale,21.0,27.0,best_title,Titoli principali,
+GIU,GIU-PEO-2023-FUN-T-05,principale,bachelor,Laurea triennale,24.0,27.0,best_title,Titoli principali,
+GIU,GIU-PEO-2023-FUN-T-06,principale,master_degree,"Laurea magistrale, specialistica, vecchio ordinamento o ciclo unico",27.0,27.0,best_title,Titoli principali,
+GIU,GIU-PEO-2023-FUN-T-07,ulteriore,bachelor,Ulteriore laurea triennale,0.5,3.0,each,Titoli ulteriori,
+GIU,GIU-PEO-2023-FUN-T-10,ulteriore,postgraduate_master,Master universitario di primo livello,0.5,3.0,each,Titoli ulteriori,
+GIU,GIU-PEO-2023-FUN-T-08,ulteriore,master_degree,Ulteriore laurea magistrale o equivalente,1.0,3.0,each,Titoli ulteriori,
+GIU,GIU-PEO-2023-FUN-T-11,ulteriore,postgraduate_master,Master universitario di secondo livello,1.0,3.0,each,Titoli ulteriori,
+GIU,GIU-PEO-2023-FUN-T-09,ulteriore,doctorate,Dottorato o abilitazione professionale regolamentata,1.5,3.0,each,Titoli ulteriori,
+INT,INT-PEO-2025-FUN-T-07,post_lauream,postgraduate_master,Master universitario di primo livello attinente,0.5,2.0,each,art. 7,
+INT,INT-PEO-2025-FUN-T-08,post_lauream,specialization,"Master di secondo livello, specializzazione o abilitazione attinenti",1.0,2.0,each,art. 7,
+INT,INT-PEO-2025-FUN-T-09,post_lauream,doctorate,Dottorato di ricerca attinente,1.5,2.0,each,art. 7,
+INT,INT-PEO-2025-FUN-T-01,principale,professional_qualification,Diploma secondario triennale,26.0,34.0,best_title,art. 7,
+INT,INT-PEO-2025-FUN-T-02,principale,upper_secondary,Diploma secondario quadriennale o quinquennale,28.0,34.0,best_title,art. 7,
+INT,INT-PEO-2025-FUN-T-03,principale,bachelor,Laurea triennale o diploma universitario non richiesti per il profilo,29.0,34.0,best_title,art. 7,
+INT,INT-PEO-2025-FUN-T-04,principale,master_degree,Laurea magistrale o equivalente non richiesta per il profilo,31.0,34.0,best_title,art. 7,
+INT,INT-PEO-2025-FUN-T-05,principale,bachelor,Laurea triennale o diploma universitario richiesti per il profilo,31.0,34.0,best_title,art. 7,
+INT,INT-PEO-2025-FUN-T-06,principale,master_degree,Laurea magistrale o equivalente richiesta per il profilo,34.0,34.0,best_title,art. 7,
+LAV,LAV-PEO-2024-FUN-T-04,principale,professional_qualification,Qualifica professionale triennale,11.0,17.0,best_title,"art. 4, lett. C.1",
+LAV,LAV-PEO-2024-FUN-T-03,principale,upper_secondary,Diploma secondario quadriennale o quinquennale,13.0,17.0,best_title,"art. 4, lett. C.1",
+LAV,LAV-PEO-2024-FUN-T-02,principale,bachelor,Laurea triennale,15.0,17.0,best_title,"art. 4, lett. C.1",
+LAV,LAV-PEO-2024-FUN-T-01,principale,master_degree,Laurea magistrale o equivalente,17.0,17.0,best_title,"art. 4, lett. C.1",
+LAV,LAV-PEO-2024-FUN-TIT-C2-4,ulteriore,postgraduate_master,Master di I livello,1.0,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+LAV,LAV-PEO-2024-FUN-TIT-C2-3,ulteriore,bachelor,Ulteriore laurea triennale,1.4,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+LAV,LAV-PEO-2024-FUN-TIT-C2-2,ulteriore,master_degree,"Ulteriore laurea magistrale, specialistica o vecchio ordinamento",2.0,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+LAV,LAV-PEO-2024-FUN-TIT-C2-1,ulteriore,doctorate,"Dottorato, diploma di specializzazione, master di II livello, abilitazione professionale",3.0,3.0,sum_capped,"D.D. 304/2025, art. 4, par. C.2",corretto rispetto all'estrazione 05
+MAECI,MAECI-PEO-2025-FUN-FORM-1,formazione,training_hours,Ore di formazione 2025 certificate dal capo ufficio: almeno 15,2.0,4.0,best_band,"CCI PEO 10/11/2025, Allegato A",sterilizzata nell'analisi: soglia massima (30 ore) sotto l'obbligo annuo di 40 ore
+MAECI,MAECI-PEO-2025-FUN-FORM-2,formazione,training_hours,Ore di formazione 2025 certificate dal capo ufficio: almeno 22,3.0,4.0,best_band,"CCI PEO 10/11/2025, Allegato A",sterilizzata nell'analisi: soglia massima (30 ore) sotto l'obbligo annuo di 40 ore
+MAECI,MAECI-PEO-2025-FUN-FORM-3,formazione,training_hours,Ore di formazione 2025 certificate dal capo ufficio: almeno 30,4.0,4.0,best_band,"CCI PEO 10/11/2025, Allegato A",sterilizzata nell'analisi: soglia massima (30 ore) sotto l'obbligo annuo di 40 ore
+MAECI,MAECI-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,11.0,30.0,best_title,"Allegato A, titoli",
+MAECI,MAECI-PEO-2025-FUN-T-2,principale,bachelor,Laurea triennale,17.0,30.0,best_title,"Allegato A, titoli",
+MAECI,MAECI-PEO-2025-FUN-T-3,principale,master_degree,Laurea magistrale/specialistica/ciclo unico/VO,23.0,30.0,best_title,"Allegato A, titoli",
+MAECI,MAECI-PEO-2025-FUN-T-4,ulteriore,bachelor,Ulteriore laurea triennale,0.5,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MAECI,MAECI-PEO-2025-FUN-T-7,ulteriore,postgraduate_master,Master I livello,0.5,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MAECI,MAECI-PEO-2025-FUN-T-5,ulteriore,master_degree,Ulteriore laurea magistrale,1.0,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MAECI,MAECI-PEO-2025-FUN-T-8,ulteriore,postgraduate_master,Master II livello,1.0,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MAECI,MAECI-PEO-2025-FUN-T-6,ulteriore,master_degree,Ulteriore laurea VO/ciclo unico,1.5,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MAECI,MAECI-PEO-2025-FUN-T-9,ulteriore,specialization,Diploma di specializzazione,2.0,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MAECI,MAECI-PEO-2025-FUN-T-10,ulteriore,doctorate,Dottorato di ricerca,3.0,3.0,one_per_type,"Allegato A, ulteriori titoli",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-1,principale,professional_qualification,Diploma di qualifica triennale o professionale,14.0,23.0,best_title,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-2,principale,upper_secondary,Diploma secondario superiore,17.0,23.0,best_title,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-3,principale,bachelor,Laurea triennale o diploma universitario,20.0,23.0,best_title,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-4,principale,master_degree,"Laurea magistrale, specialistica o vecchio ordinamento",23.0,23.0,best_title,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-7,ulteriore,other,Certificazione linguistica o informatica riconosciuta,0.5,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-5,ulteriore,other,Corso post-diploma IFTS con esame finale,1.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-6,ulteriore,postgraduate_master,Corso di perfezionamento post-lauream,1.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-8,ulteriore,postgraduate_master,Master universitario di I livello,1.5,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-9,ulteriore,postgraduate_master,Master universitario di II livello,2.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-11,ulteriore,professional_license,Abilitazione professionale con esame di Stato,2.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-12,ulteriore,bachelor,Seconda laurea triennale,2.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-10,ulteriore,specialization,Diploma di specializzazione DPCM 80/2018,2.5,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-13,ulteriore,doctorate,Dottorato di ricerca,3.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASAF,MASAF-PEO-2025-AGRICOLTURA-FUN-T-14,ulteriore,master_degree,Seconda laurea magistrale/specialistica/VO non prosecuzione naturale,3.0,7.0,one_per_type,"Avviso PEO 2025 prot. 0049129, Allegato 1, criterio sub c)",
+MASE,MASE-PEO-2025-FUN-TIT-B1,principale,upper_secondary,Diploma di scuola secondaria di II grado o di istruzione professionale,20.0,30.0,best_title,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B2,principale,bachelor,Laurea triennale,25.0,30.0,best_title,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B3,principale,master_degree,"Laurea vecchio ordinamento, specialistica o magistrale",30.0,30.0,best_title,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B5,ulteriore,master_I,Master di I livello o corso di perfezionamento almeno annuale,0.5,4.0,sum_capped,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B4,ulteriore,additional_degree,Ulteriore diploma di laurea (per ciascun titolo),1.5,4.0,sum_capped,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B6,ulteriore,master_II,Master di II livello,1.5,4.0,sum_capped,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B7,ulteriore,specialization,Diploma di specializzazione universitaria,1.5,4.0,sum_capped,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B9,ulteriore,professional_license,Abilitazione professionale post lauream,2.0,4.0,sum_capped,"Accordo definitivo PEO 2025, Tabella B",
+MASE,MASE-PEO-2025-FUN-TIT-B8,ulteriore,doctorate,Dottorato di ricerca,3.0,4.0,sum_capped,"Accordo definitivo PEO 2025, Tabella B",
+MEF,MEF-PEO-2025-FUN-TIT-P1,principale,elementary,Licenza elementare,4.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-P2,principale,middle_school,Licenza media inferiore,8.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-P3,principale,professional_qualification,Diploma o attestato di qualifica professionale,12.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-P4,principale,upper_secondary,Diploma di istruzione secondaria superiore,17.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-P5,principale,university_diploma,Diploma universitario,19.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-P6,principale,bachelor,Laurea triennale,20.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-P7,principale,master_degree,"Laurea specialistica, magistrale o vecchio ordinamento",23.0,23.0,best_title,art. 6,
+MEF,MEF-PEO-2025-FUN-TIT-A1,ulteriore,bachelor,Ulteriore laurea triennale,2.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MEF,MEF-PEO-2025-FUN-TIT-A3,ulteriore,postgraduate_master,Master di primo livello o corso di perfezionamento conforme al bando,2.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MEF,MEF-PEO-2025-FUN-TIT-A2,ulteriore,master_degree,"Ulteriore laurea specialistica, magistrale o vecchio ordinamento",3.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MEF,MEF-PEO-2025-FUN-TIT-A4,ulteriore,postgraduate_master,Master di secondo livello o corso di perfezionamento conforme al bando,3.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MEF,MEF-PEO-2025-FUN-TIT-A5,ulteriore,specialization,Diploma di specializzazione,3.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MEF,MEF-PEO-2025-FUN-TIT-A7,ulteriore,professional_license,Abilitazione professionale,3.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MEF,MEF-PEO-2025-FUN-TIT-A6,ulteriore,doctorate,Dottorato,4.0,7.0,each,art. 6,"FAQ C4-C12 precisa requisiti di master, corsi di perfezionamento e abilitazioni."
+MIC,MIC-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,10.0,20.0,best_title,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",
+MIC,MIC-PEO-2025-FUN-T-2,principale,bachelor,Diploma universitario o laurea triennale,13.0,20.0,best_title,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",
+MIC,MIC-PEO-2025-FUN-T-3,principale,master_degree,"Laurea magistrale, specialistica o vecchio ordinamento",17.0,20.0,best_title,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",
+MIC,MIC-PEO-2025-FUN-T-4,ulteriore,postgraduate_master,Corso di perfezionamento o master annuale,1.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-8,ulteriore,professional_license,Abilitazione professionale non universitaria con esame di Stato,1.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-5,ulteriore,specialization,Corso o master almeno biennale o diploma di specializzazione almeno biennale,2.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-7,ulteriore,professional_license,Abilitazione professionale post-lauream con esame di Stato,2.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-9,ulteriore,master_degree,Ulteriore laurea,2.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIC,MIC-PEO-2025-FUN-T-6,ulteriore,doctorate,Dottorato o specializzazione triennale,3.0,20.0,one_per_type,"Bando PEO 2025 rep. 2431, Tabella C, voci c1-c9",Il tetto di 20 punti è complessivo per titolo principale e titoli ulteriori.
+MIM,MIM-PEO-2024-FUN-T-1,principale,professional_qualification,Diploma triennale o qualifica professionale,10.0,25.0,best_title,tabella B,
+MIM,MIM-PEO-2024-FUN-T-2,principale,upper_secondary,Diploma secondario superiore,15.0,25.0,best_title,tabella B,
+MIM,MIM-PEO-2024-FUN-T-3,principale,bachelor,Laurea triennale o diploma accademico di primo livello,20.0,25.0,best_title,tabella B,
+MIM,MIM-PEO-2024-FUN-T-4,principale,master_degree,"Laurea magistrale, specialistica o diploma accademico di secondo livello",25.0,25.0,best_title,tabella B,
+MIM,MIM-PEO-2024-FUN-T-5,ulteriore,postgraduate_master,Master universitario di I livello,0.5,5.0,one_per_type,tabella B,
+MIM,MIM-PEO-2024-FUN-T-6,ulteriore,postgraduate_master,Master universitario di II livello,1.0,5.0,one_per_type,tabella B,
+MIM,MIM-PEO-2024-FUN-T-7,ulteriore,specialization,Diploma di specializzazione,1.5,5.0,one_per_type,tabella B,
+MIM,MIM-PEO-2024-FUN-T-8,ulteriore,doctorate,Dottorato di ricerca,2.0,5.0,one_per_type,tabella B,
+MIM,MIM-PEO-2024-FUN-T-9,ulteriore,professional_license,Abilitazione professionale,2.0,5.0,one_per_type,tabella B,
+MIMIT,MIMIT-PEO-2026-FUN-T-1,principale,elementary,Licenza elementare,4.0,23.0,best_title,punto 5.c,
+MIMIT,MIMIT-PEO-2026-FUN-T-2,principale,middle_school,Diploma di scuola secondaria di primo grado,7.0,23.0,best_title,punto 5.c,
+MIMIT,MIMIT-PEO-2026-FUN-T-3,principale,professional_qualification,Diploma professionale,12.0,23.0,best_title,punto 5.c,
+MIMIT,MIMIT-PEO-2026-FUN-T-4,principale,upper_secondary,Diploma secondario superiore o professionale,17.0,23.0,best_title,punto 5.c,
+MIMIT,MIMIT-PEO-2026-FUN-T-5,principale,bachelor,Laurea triennale o diploma universitario,20.0,23.0,best_title,punto 5.c,
+MIMIT,MIMIT-PEO-2026-FUN-T-6,principale,master_degree,Laurea magistrale o equivalente,23.0,23.0,best_title,punto 5.c,
+MIMIT,MIMIT-PEO-2026-FUN-T-12,ulteriore,professional_license,Abilitazione professionale con diploma,1.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIMIT,MIMIT-PEO-2026-FUN-T-7,ulteriore,bachelor,Ulteriore laurea triennale o diploma universitario,2.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIMIT,MIMIT-PEO-2026-FUN-T-9,ulteriore,postgraduate_master,Master di primo livello,2.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIMIT,MIMIT-PEO-2026-FUN-T-10,ulteriore,specialization,Master di secondo livello o specializzazione,3.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIMIT,MIMIT-PEO-2026-FUN-T-8,ulteriore,master_degree,Ulteriore laurea magistrale o equivalente,4.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIMIT,MIMIT-PEO-2026-FUN-T-11,ulteriore,doctorate,Dottorato,4.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIMIT,MIMIT-PEO-2026-FUN-T-13,ulteriore,professional_license,Abilitazione professionale con laurea,4.0,7.0,each,"punto 5.c, titoli aggiuntivi",
+MIT,MIT-PEO-2025-FUN-T-1,principale,middle_school,Diploma di scuola secondaria di primo grado,10.0,20.0,best_title,"art. 2, punto 3",
+MIT,MIT-PEO-2025-FUN-T-2,principale,professional_qualification,Qualifica triennale,13.0,20.0,best_title,"art. 2, punto 3",
+MIT,MIT-PEO-2025-FUN-T-3,principale,upper_secondary,Diploma secondario superiore,15.0,20.0,best_title,"art. 2, punto 3",
+MIT,MIT-PEO-2025-FUN-T-4,principale,bachelor,Laurea triennale,18.0,20.0,best_title,"art. 2, punto 3",
+MIT,MIT-PEO-2025-FUN-T-5,principale,master_degree,Laurea magistrale,20.0,20.0,best_title,"art. 2, punto 3",
+MUR,MUR-PEO-2024-FUN-T-1,principale,upper_secondary,Diploma secondario superiore,14.0,23.0,best_title,"art. 4, lettera C",
+MUR,MUR-PEO-2024-FUN-T-2,principale,bachelor,Laurea triennale,17.0,23.0,best_title,"art. 4, lettera C",
+MUR,MUR-PEO-2024-FUN-T-3,principale,master_degree,"Laurea magistrale, specialistica o vecchio ordinamento",19.0,23.0,best_title,"art. 4, lettera C",
+MUR,MUR-PEO-2024-FUN-T-4,ulteriore,postgraduate_master,Master di I livello,1.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-11,ulteriore,professional_license,Iscrizione ad albo senza esame di Stato,1.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-5,ulteriore,postgraduate_master,Master di II livello,2.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-6,ulteriore,bachelor,Ulteriore laurea triennale,2.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-10,ulteriore,professional_license,Abilitazione professionale con esame di Stato,2.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-7,ulteriore,master_degree,"Ulteriore laurea magistrale, specialistica o vecchio ordinamento",3.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-8,ulteriore,specialization,Diploma di specializzazione post-laurea almeno biennale,3.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+MUR,MUR-PEO-2024-FUN-T-9,ulteriore,doctorate,Dottorato di ricerca,4.0,23.0,one_per_type,"art. 4, lettera C",Il massimale di 23 punti è complessivo per titolo principale e titoli aggiuntivi.
+SAL,SALUTE-PEO-2025-FUN-T-1,principale,professional_qualification,Qualifica professionale,8.0,18.0,best_title,"art. 6, comma 2",
+SAL,SALUTE-PEO-2025-FUN-T-2,principale,upper_secondary,Diploma secondario superiore,14.0,18.0,best_title,"art. 6, comma 2",
+SAL,SALUTE-PEO-2025-FUN-T-3,principale,bachelor,Diploma universitario o laurea triennale,16.0,18.0,best_title,"art. 6, comma 2",
+SAL,SALUTE-PEO-2025-FUN-T-4,principale,master_degree,"Laurea magistrale, specialistica o vecchio ordinamento",18.0,18.0,best_title,"art. 6, comma 2",
+SAL,SALUTE-PEO-2025-FUN-T-5,ulteriore,postgraduate_master,Master di I livello,1.0,2.0,each,"art. 6, commi 2-3",
+SAL,SALUTE-PEO-2025-FUN-T-6,ulteriore,specialization,Master di II livello o diploma di specializzazione,1.0,2.0,each,"art. 6, commi 2-3",
+SAL,SALUTE-PEO-2025-FUN-T-7,ulteriore,doctorate,Dottorato di ricerca,1.0,2.0,each,"art. 6, commi 2-3",
+SAL,SALUTE-PEO-2025-FUN-T-8,ulteriore,professional_license,Abilitazione professionale con esame di Stato,1.0,2.0,each,"art. 6, commi 2-3",
+TUR,TUR-PEO-2025-FUN-T-1,principale,upper_secondary,Diploma di scuola secondaria superiore,17.0,23.0,best_title,"art. 6, titolo di studio",
+TUR,TUR-PEO-2025-FUN-T-2,principale,university_diploma,Diploma universitario,19.0,23.0,best_title,"art. 6, titolo di studio",
+TUR,TUR-PEO-2025-FUN-T-3,principale,bachelor,Laurea triennale,20.0,23.0,best_title,"art. 6, titolo di studio",
+TUR,TUR-PEO-2025-FUN-T-4,principale,master_degree,"Laurea magistrale, specialistica, vecchio ordinamento o ciclo unico",23.0,23.0,best_title,"art. 6, titolo di studio",
+TUR,TUR-PEO-2025-FUN-T-5,ulteriore,bachelor,Ulteriore laurea triennale,2.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",
+TUR,TUR-PEO-2025-FUN-T-7,ulteriore,postgraduate_master,Master universitario di I livello,2.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",
+TUR,TUR-PEO-2025-FUN-T-11,ulteriore,other,Attestazione ex art. 7 legge 4/2013,2.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",
+TUR,TUR-PEO-2025-FUN-T-6,ulteriore,master_degree,Ulteriore laurea magistrale,3.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",
+TUR,TUR-PEO-2025-FUN-T-8,ulteriore,specialization,Master universitario di II livello o diploma di specializzazione,3.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",
+TUR,TUR-PEO-2025-FUN-T-9,ulteriore,doctorate,Dottorato di ricerca,4.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",
+TUR,TUR-PEO-2025-FUN-T-10,ulteriore,professional_license,Abilitazione professionale,4.0,7.0,one_per_type,"art. 6, titoli aggiuntivi",

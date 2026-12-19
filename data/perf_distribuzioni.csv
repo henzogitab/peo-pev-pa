@@ -1,0 +1,176 @@
+perf_record_id,band_order,metric_type,band_label_raw,threshold_lower,threshold_upper,category_code,count,ministry_code,reference_year,metric_family,area,scale_label,scale_min,scale_max,evaluated_count,comparability_group
+MEF-PERF-2020-OPE,1,evaluation_band,"<0,40",,0.4,,0,MEF,2020.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,369,score_0_1_bands
+MEF-PERF-2020-OPE,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2020.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,369,score_0_1_bands
+MEF-PERF-2020-OPE,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,18,MEF,2020.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,369,score_0_1_bands
+MEF-PERF-2020-OPE,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,351,MEF,2020.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,369,score_0_1_bands
+MEF-PERF-2020-ASS,1,evaluation_band,"<0,40",,0.4,,0,MEF,2020.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4662,score_0_1_bands
+MEF-PERF-2020-ASS,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2020.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4662,score_0_1_bands
+MEF-PERF-2020-ASS,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,93,MEF,2020.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4662,score_0_1_bands
+MEF-PERF-2020-ASS,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4569,MEF,2020.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4662,score_0_1_bands
+MEF-PERF-2020-FUN,1,evaluation_band,"<0,40",,0.4,,0,MEF,2020.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4197,score_0_1_bands
+MEF-PERF-2020-FUN,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2020.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4197,score_0_1_bands
+MEF-PERF-2020-FUN,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,33,MEF,2020.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4197,score_0_1_bands
+MEF-PERF-2020-FUN,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4164,MEF,2020.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4197,score_0_1_bands
+MEF-PERF-2020-ALL,1,evaluation_band,"<0,40",,0.4,,0,MEF,2020.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9228,score_0_1_bands
+MEF-PERF-2020-ALL,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2020.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9228,score_0_1_bands
+MEF-PERF-2020-ALL,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,144,MEF,2020.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9228,score_0_1_bands
+MEF-PERF-2020-ALL,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,9084,MEF,2020.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9228,score_0_1_bands
+MEF-PERF-2021-OPE,1,evaluation_band,"<0,40",,0.4,,0,MEF,2021.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,335,score_0_1_bands
+MEF-PERF-2021-OPE,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2021.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,335,score_0_1_bands
+MEF-PERF-2021-OPE,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,14,MEF,2021.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,335,score_0_1_bands
+MEF-PERF-2021-OPE,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,321,MEF,2021.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,335,score_0_1_bands
+MEF-PERF-2021-ASS,1,evaluation_band,"<0,40",,0.4,,0,MEF,2021.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4346,score_0_1_bands
+MEF-PERF-2021-ASS,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2021.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4346,score_0_1_bands
+MEF-PERF-2021-ASS,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,78,MEF,2021.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4346,score_0_1_bands
+MEF-PERF-2021-ASS,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4268,MEF,2021.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4346,score_0_1_bands
+MEF-PERF-2021-FUN,1,evaluation_band,"<0,40",,0.4,,0,MEF,2021.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4058,score_0_1_bands
+MEF-PERF-2021-FUN,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2021.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4058,score_0_1_bands
+MEF-PERF-2021-FUN,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,38,MEF,2021.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4058,score_0_1_bands
+MEF-PERF-2021-FUN,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4020,MEF,2021.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4058,score_0_1_bands
+MEF-PERF-2021-ALL,1,evaluation_band,"<0,40",,0.4,,0,MEF,2021.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8739,score_0_1_bands
+MEF-PERF-2021-ALL,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2021.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8739,score_0_1_bands
+MEF-PERF-2021-ALL,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,130,MEF,2021.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8739,score_0_1_bands
+MEF-PERF-2021-ALL,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,8609,MEF,2021.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8739,score_0_1_bands
+MEF-PERF-2022-OPE,1,evaluation_band,"<0,40",,0.4,,0,MEF,2022.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,303,score_0_1_bands
+MEF-PERF-2022-OPE,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2022.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,303,score_0_1_bands
+MEF-PERF-2022-OPE,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,5,MEF,2022.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,303,score_0_1_bands
+MEF-PERF-2022-OPE,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,298,MEF,2022.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,303,score_0_1_bands
+MEF-PERF-2022-ASS,1,evaluation_band,"<0,40",,0.4,,0,MEF,2022.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4053,score_0_1_bands
+MEF-PERF-2022-ASS,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2022.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4053,score_0_1_bands
+MEF-PERF-2022-ASS,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,85,MEF,2022.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4053,score_0_1_bands
+MEF-PERF-2022-ASS,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,3968,MEF,2022.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4053,score_0_1_bands
+MEF-PERF-2022-FUN,1,evaluation_band,"<0,40",,0.4,,0,MEF,2022.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4366,score_0_1_bands
+MEF-PERF-2022-FUN,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2022.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4366,score_0_1_bands
+MEF-PERF-2022-FUN,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,43,MEF,2022.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4366,score_0_1_bands
+MEF-PERF-2022-FUN,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4323,MEF,2022.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4366,score_0_1_bands
+MEF-PERF-2022-ALL,1,evaluation_band,"<0,40",,0.4,,0,MEF,2022.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8722,score_0_1_bands
+MEF-PERF-2022-ALL,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2022.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8722,score_0_1_bands
+MEF-PERF-2022-ALL,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,133,MEF,2022.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8722,score_0_1_bands
+MEF-PERF-2022-ALL,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,8589,MEF,2022.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,8722,score_0_1_bands
+MEF-PERF-2023-OPE,1,evaluation_band,"<0,40",,0.4,,0,MEF,2023.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,280,score_0_1_bands
+MEF-PERF-2023-OPE,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2023.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,280,score_0_1_bands
+MEF-PERF-2023-OPE,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,8,MEF,2023.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,280,score_0_1_bands
+MEF-PERF-2023-OPE,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,272,MEF,2023.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,280,score_0_1_bands
+MEF-PERF-2023-ASS,1,evaluation_band,"<0,40",,0.4,,0,MEF,2023.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4127,score_0_1_bands
+MEF-PERF-2023-ASS,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2023.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4127,score_0_1_bands
+MEF-PERF-2023-ASS,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,71,MEF,2023.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4127,score_0_1_bands
+MEF-PERF-2023-ASS,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4056,MEF,2023.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,4127,score_0_1_bands
+MEF-PERF-2023-FUN,1,evaluation_band,"<0,40",,0.4,,0,MEF,2023.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4807,score_0_1_bands
+MEF-PERF-2023-FUN,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2023.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4807,score_0_1_bands
+MEF-PERF-2023-FUN,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,43,MEF,2023.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4807,score_0_1_bands
+MEF-PERF-2023-FUN,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,4764,MEF,2023.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,4807,score_0_1_bands
+MEF-PERF-2023-ALL,1,evaluation_band,"<0,40",,0.4,,0,MEF,2023.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9214,score_0_1_bands
+MEF-PERF-2023-ALL,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2023.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9214,score_0_1_bands
+MEF-PERF-2023-ALL,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,122,MEF,2023.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9214,score_0_1_bands
+MEF-PERF-2023-ALL,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,9092,MEF,2023.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9214,score_0_1_bands
+MEF-PERF-2024-OPE,1,evaluation_band,"<0,40",,0.4,,0,MEF,2024.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,51,score_0_1_bands
+MEF-PERF-2024-OPE,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2024.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,51,score_0_1_bands
+MEF-PERF-2024-OPE,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,3,MEF,2024.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,51,score_0_1_bands
+MEF-PERF-2024-OPE,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,48,MEF,2024.0,evaluation_score,Operatori,Indice finale normalizzato,0.0,1.0,51,score_0_1_bands
+MEF-PERF-2024-ASS,1,evaluation_band,"<0,40",,0.4,,0,MEF,2024.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,3828,score_0_1_bands
+MEF-PERF-2024-ASS,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,1,MEF,2024.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,3828,score_0_1_bands
+MEF-PERF-2024-ASS,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,112,MEF,2024.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,3828,score_0_1_bands
+MEF-PERF-2024-ASS,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,3715,MEF,2024.0,evaluation_score,Assistenti,Indice finale normalizzato,0.0,1.0,3828,score_0_1_bands
+MEF-PERF-2024-FUN,1,evaluation_band,"<0,40",,0.4,,0,MEF,2024.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,5509,score_0_1_bands
+MEF-PERF-2024-FUN,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,0,MEF,2024.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,5509,score_0_1_bands
+MEF-PERF-2024-FUN,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,57,MEF,2024.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,5509,score_0_1_bands
+MEF-PERF-2024-FUN,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,5452,MEF,2024.0,evaluation_score,Funzionari,Indice finale normalizzato,0.0,1.0,5509,score_0_1_bands
+MEF-PERF-2024-ALL,1,evaluation_band,"<0,40",,0.4,,0,MEF,2024.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9388,score_0_1_bands
+MEF-PERF-2024-ALL,2,evaluation_band,"≥0,40 <0,60",0.4,0.6,,1,MEF,2024.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9388,score_0_1_bands
+MEF-PERF-2024-ALL,3,evaluation_band,"≥0,60 <0,80",0.6,0.8,,172,MEF,2024.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9388,score_0_1_bands
+MEF-PERF-2024-ALL,4,evaluation_band,"≥0,80 ≤100",0.8,1.0,,9215,MEF,2024.0,evaluation_score,Tutte,Indice finale normalizzato,0.0,1.0,9388,score_0_1_bands
+MAECI-PERF-2023-AAFF,1,evaluation_band,< 76,,76.0,,2,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,2,evaluation_band,"76 - 78,99",76.0,78.99,,11,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,3,evaluation_band,"79 - 81,99",79.0,81.99,,6,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,4,evaluation_band,"82 - 84,99",82.0,84.99,,4,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,5,evaluation_band,"85 - 87,99",85.0,87.99,,5,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,6,evaluation_band,"88 - 90,99",88.0,90.99,,27,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,7,evaluation_band,"91 - 93,99",91.0,93.99,,80,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,8,evaluation_band,"94 - 96,99",94.0,96.99,,169,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,9,evaluation_band,"97 - 99,99",97.0,99.99,,753,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2023-AAFF,10,evaluation_band,100,100.0,100.0,,772,MAECI,2023.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,3074,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,1,evaluation_band,< 76,,76.0,,2,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,2,evaluation_band,"76 - 78,99",76.0,78.99,,4,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,3,evaluation_band,"79 - 81,99",79.0,81.99,,4,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,4,evaluation_band,"82 - 84,99",82.0,84.99,,1,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,5,evaluation_band,"85 - 87,99",85.0,87.99,,10,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,6,evaluation_band,"88 - 90,99",88.0,90.99,,21,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,7,evaluation_band,"91 - 93,99",91.0,93.99,,31,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,8,evaluation_band,"94 - 96,99",94.0,96.99,,111,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,9,evaluation_band,"97 - 99,99",97.0,99.99,,630,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MAECI-PERF-2024-AAFF,10,evaluation_band,100,100.0,100.0,,853,MAECI,2024.0,productivity_score,Tutte,Punteggio produttività,0.0,100.0,2996,productivity_recipients_score_0_100
+MASE-PERF-PREC-UNRES-NDIR,1,evaluation_band,100%-90%,90.0,100.0,high,433,MASE,,evaluation_score,,Punteggio finale,0.0,100.0,675,score_0_100_broad_bands
+MASE-PERF-PREC-UNRES-NDIR,2,evaluation_band,89%-60%,60.0,89.99,middle,240,MASE,,evaluation_score,,Punteggio finale,0.0,100.0,675,score_0_100_broad_bands
+MASE-PERF-PREC-UNRES-NDIR,3,evaluation_band,inferiore al 60%,,60.0,low,2,MASE,,evaluation_score,,Punteggio finale,0.0,100.0,675,score_0_100_broad_bands
+MASE-PERF-2023-NDIR,1,evaluation_band,100%-90%,90.0,100.0,high,570,MASE,2023.0,evaluation_score,,Punteggio finale,0.0,100.0,721,score_0_100_broad_bands
+MASE-PERF-2023-NDIR,2,evaluation_band,89%-60%,60.0,89.99,middle,144,MASE,2023.0,evaluation_score,,Punteggio finale,0.0,100.0,721,score_0_100_broad_bands
+MASE-PERF-2023-NDIR,3,evaluation_band,inferiore al 60%,,60.0,low,7,MASE,2023.0,evaluation_score,,Punteggio finale,0.0,100.0,721,score_0_100_broad_bands
+MASE-PERF-2024-NDIR,1,evaluation_band,100%-90%,90.0,100.0,high,599,MASE,2024.0,evaluation_score,,Punteggio finale,0.0,100.0,678,score_0_100_broad_bands
+MASE-PERF-2024-NDIR,2,evaluation_band,89%-60%,60.0,89.99,middle,74,MASE,2024.0,evaluation_score,,Punteggio finale,0.0,100.0,678,score_0_100_broad_bands
+MASE-PERF-2024-NDIR,3,evaluation_band,inferiore al 60%,,60.0,low,5,MASE,2024.0,evaluation_score,,Punteggio finale,0.0,100.0,678,score_0_100_broad_bands
+MUR-PERF-2023-NDIR,1,evaluation_band,0 - 30,0.0,30.0,,0,MUR,2023.0,award_recipient_score,Tutte,Punteggio individuale,0.0,100.0,225,award_recipients_score_0_100
+MUR-PERF-2023-NDIR,2,evaluation_band,31 - 50,31.0,50.0,,0,MUR,2023.0,award_recipient_score,Tutte,Punteggio individuale,0.0,100.0,225,award_recipients_score_0_100
+MUR-PERF-2023-NDIR,3,evaluation_band,51 - 70,51.0,70.0,,0,MUR,2023.0,award_recipient_score,Tutte,Punteggio individuale,0.0,100.0,225,award_recipients_score_0_100
+MUR-PERF-2023-NDIR,4,evaluation_band,71 - 80,71.0,80.0,,1,MUR,2023.0,award_recipient_score,Tutte,Punteggio individuale,0.0,100.0,225,award_recipients_score_0_100
+MUR-PERF-2023-NDIR,5,evaluation_band,81 - 90,81.0,90.0,,5,MUR,2023.0,award_recipient_score,Tutte,Punteggio individuale,0.0,100.0,225,award_recipients_score_0_100
+MUR-PERF-2023-NDIR,6,evaluation_band,91 - 100,91.0,100.0,,219,MUR,2023.0,award_recipient_score,Tutte,Punteggio individuale,0.0,100.0,225,award_recipients_score_0_100
+TUR-PERF-2024-NDIR,1,evaluation_band,100,100.0,100.0,,37,TUR,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,48,score_0_100_point_values
+TUR-PERF-2024-NDIR,2,evaluation_band,99,99.0,99.0,,3,TUR,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,48,score_0_100_point_values
+TUR-PERF-2024-NDIR,3,evaluation_band,"98,5",98.5,98.5,,1,TUR,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,48,score_0_100_point_values
+TUR-PERF-2024-NDIR,4,evaluation_band,98,98.0,98.0,,3,TUR,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,48,score_0_100_point_values
+TUR-PERF-2024-NDIR,5,evaluation_band,"97,5",97.5,97.5,,2,TUR,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,48,score_0_100_point_values
+TUR-PERF-2024-NDIR,6,evaluation_band,96,96.0,96.0,,2,TUR,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,48,score_0_100_point_values
+SAL-PERF-2024-NDIR,1,evaluation_band,100%-90%,90.0,100.0,,1616,SAL,2024.0,evaluation_score,,Punteggio finale,0.0,100.0,1630,score_0_100_broad_bands
+SAL-PERF-2024-NDIR,2,evaluation_band,89%-60%,60.0,89.99,,14,SAL,2024.0,evaluation_score,,Punteggio finale,0.0,100.0,1630,score_0_100_broad_bands
+SAL-PERF-2024-NDIR,3,evaluation_band,inferiore al 60%,,60.0,,0,SAL,2024.0,evaluation_score,,Punteggio finale,0.0,100.0,1630,score_0_100_broad_bands
+INT-PERF-2024-NDIR,1,economic_coefficient,0,0.0,0.0,,194,INT,2024.0,economic_coefficient,,Coefficiente di valutazione economica,0.0,1.2,14961,economic_coefficient_0_1_2
+INT-PERF-2024-NDIR,2,economic_coefficient,1,1.0,1.0,,228,INT,2024.0,economic_coefficient,,Coefficiente di valutazione economica,0.0,1.2,14961,economic_coefficient_0_1_2
+INT-PERF-2024-NDIR,3,economic_coefficient,"1,1",1.1,1.1,,498,INT,2024.0,economic_coefficient,,Coefficiente di valutazione economica,0.0,1.2,14961,economic_coefficient_0_1_2
+INT-PERF-2024-NDIR,4,economic_coefficient,"1,2",1.2,1.2,,14235,INT,2024.0,economic_coefficient,,Coefficiente di valutazione economica,0.0,1.2,14961,economic_coefficient_0_1_2
+LAV-PERF-2024-FUN,1,qualitative_merit_band,ALTA,,,high,483,LAV,2024.0,qualitative_merit_band,Funzionari,"Fasce alta, media, bassa; negativa/non valutati",,,505,qualitative_merit_bands
+LAV-PERF-2024-FUN,2,qualitative_merit_band,MEDIA,,,medium,20,LAV,2024.0,qualitative_merit_band,Funzionari,"Fasce alta, media, bassa; negativa/non valutati",,,505,qualitative_merit_bands
+LAV-PERF-2024-FUN,3,qualitative_merit_band,BASSA,,,low,2,LAV,2024.0,qualitative_merit_band,Funzionari,"Fasce alta, media, bassa; negativa/non valutati",,,505,qualitative_merit_bands
+LAV-PERF-2024-FUN,4,non_evaluated_or_negative,NEGATIVA / NON VALUTATI,,,negative_or_not_evaluated,0,LAV,2024.0,qualitative_merit_band,Funzionari,"Fasce alta, media, bassa; negativa/non valutati",,,505,qualitative_merit_bands
+LAV-PERF-2024-ASS,1,qualitative_merit_band,ALTA,,,high,226,LAV,2024.0,qualitative_merit_band,Assistenti,"Fasce alta, media, bassa; negativa/non valutati",,,254,qualitative_merit_bands
+LAV-PERF-2024-ASS,2,qualitative_merit_band,MEDIA,,,medium,24,LAV,2024.0,qualitative_merit_band,Assistenti,"Fasce alta, media, bassa; negativa/non valutati",,,254,qualitative_merit_bands
+LAV-PERF-2024-ASS,3,qualitative_merit_band,BASSA,,,low,4,LAV,2024.0,qualitative_merit_band,Assistenti,"Fasce alta, media, bassa; negativa/non valutati",,,254,qualitative_merit_bands
+LAV-PERF-2024-ASS,4,non_evaluated_or_negative,NEGATIVA / NON VALUTATI,,,negative_or_not_evaluated,3,LAV,2024.0,qualitative_merit_band,Assistenti,"Fasce alta, media, bassa; negativa/non valutati",,,254,qualitative_merit_bands
+LAV-PERF-2024-OPE,1,qualitative_merit_band,ALTA,,,high,7,LAV,2024.0,qualitative_merit_band,Operatori,"Fasce alta, media, bassa; negativa/non valutati",,,12,qualitative_merit_bands
+LAV-PERF-2024-OPE,2,qualitative_merit_band,MEDIA,,,medium,4,LAV,2024.0,qualitative_merit_band,Operatori,"Fasce alta, media, bassa; negativa/non valutati",,,12,qualitative_merit_bands
+LAV-PERF-2024-OPE,3,qualitative_merit_band,BASSA,,,low,1,LAV,2024.0,qualitative_merit_band,Operatori,"Fasce alta, media, bassa; negativa/non valutati",,,12,qualitative_merit_bands
+LAV-PERF-2024-OPE,4,non_evaluated_or_negative,NEGATIVA / NON VALUTATI,,,negative_or_not_evaluated,2,LAV,2024.0,qualitative_merit_band,Operatori,"Fasce alta, media, bassa; negativa/non valutati",,,12,qualitative_merit_bands
+LAV-PERF-2024-ALL,1,qualitative_merit_band,ALTA,,,high,716,LAV,2024.0,qualitative_merit_band,Tutte,"Fasce alta, media, bassa; negativa/non valutati",,,771,qualitative_merit_bands
+LAV-PERF-2024-ALL,2,qualitative_merit_band,MEDIA,,,medium,48,LAV,2024.0,qualitative_merit_band,Tutte,"Fasce alta, media, bassa; negativa/non valutati",,,771,qualitative_merit_bands
+LAV-PERF-2024-ALL,3,qualitative_merit_band,BASSA,,,low,7,LAV,2024.0,qualitative_merit_band,Tutte,"Fasce alta, media, bassa; negativa/non valutati",,,771,qualitative_merit_bands
+LAV-PERF-2024-ALL,4,non_evaluated_or_negative,NEGATIVA / NON VALUTATI,,,negative_or_not_evaluated,5,LAV,2024.0,qualitative_merit_band,Tutte,"Fasce alta, media, bassa; negativa/non valutati",,,771,qualitative_merit_bands
+MIT-PERF-2024-SCORE,1,evaluation_band,100,100.0,100.0,,3757,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,2,evaluation_band,99,99.0,99.0,,59,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,3,evaluation_band,98,98.0,98.0,,1028,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,4,evaluation_band,97,97.0,97.0,,133,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,5,evaluation_band,96,96.0,96.0,,419,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,6,evaluation_band,95,95.0,95.0,,46,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,7,evaluation_band,94,94.0,94.0,,147,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,8,evaluation_band,93,93.0,93.0,,31,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,9,evaluation_band,92,92.0,92.0,,53,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,10,evaluation_band,91,91.0,91.0,,10,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,11,evaluation_band,90,90.0,90.0,,59,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,12,evaluation_band,89,89.0,89.0,,11,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,13,evaluation_band,88,88.0,88.0,,6,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,14,evaluation_band,87,87.0,87.0,,9,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,15,evaluation_band,86,86.0,86.0,,2,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,16,evaluation_band,85,85.0,85.0,,12,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,17,evaluation_band,83,83.0,83.0,,1,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,18,evaluation_band,81,81.0,81.0,,1,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-SCORE,19,evaluation_band,80,80.0,80.0,,7,MIT,2024.0,evaluation_score,,Punteggio complessivo,0.0,100.0,5791,score_0_100_point_values
+MIT-PERF-2024-BEH,1,behavior_band,5-8,5.0,8.0,,9,MIT,2024.0,behavior_band,,Comportamenti organizzativi,5.0,25.0,5791,behavior_score_5_25
+MIT-PERF-2024-BEH,2,behavior_band,9-13,9.0,13.0,,29,MIT,2024.0,behavior_band,,Comportamenti organizzativi,5.0,25.0,5791,behavior_score_5_25
+MIT-PERF-2024-BEH,3,behavior_band,14-18,14.0,18.0,,163,MIT,2024.0,behavior_band,,Comportamenti organizzativi,5.0,25.0,5791,behavior_score_5_25
+MIT-PERF-2024-BEH,4,behavior_band,19-25,19.0,25.0,,5590,MIT,2024.0,behavior_band,,Comportamenti organizzativi,5.0,25.0,5791,behavior_score_5_25
+MIMIT-PERF-2024-NDIR,1,evaluation_band,< 60,,60.0,,1,MIMIT,2024.0,evaluation_score,,Punteggio conseguito su 100,0.0,100.0,1730,score_0_100_broad_bands
+MIMIT-PERF-2024-NDIR,2,evaluation_band,60-89,60.0,89.99,,6,MIMIT,2024.0,evaluation_score,,Punteggio conseguito su 100,0.0,100.0,1730,score_0_100_broad_bands
+MIMIT-PERF-2024-NDIR,3,evaluation_band,90 - 100,90.0,100.0,,1723,MIMIT,2024.0,evaluation_score,,Punteggio conseguito su 100,0.0,100.0,1730,score_0_100_broad_bands
+MASAF-PERF-2020-NDIR,1,evaluation_band,100,100.0,100.0,,256,MASAF,2020.0,evaluation_score,,Punteggio finale,0.0,100.0,1247,score_0_100_masaf_2020
+MASAF-PERF-2020-NDIR,2,evaluation_band,"99,99 - 95,00",95.0,99.99,,891,MASAF,2020.0,evaluation_score,,Punteggio finale,0.0,100.0,1247,score_0_100_masaf_2020
+MASAF-PERF-2020-NDIR,3,evaluation_band,"94,99 - 85,00",85.0,94.99,,73,MASAF,2020.0,evaluation_score,,Punteggio finale,0.0,100.0,1247,score_0_100_masaf_2020
+MASAF-PERF-2020-NDIR,4,evaluation_band,Inferiore a 85,,85.0,,27,MASAF,2020.0,evaluation_score,,Punteggio finale,0.0,100.0,1247,score_0_100_masaf_2020
+MASAF-PERF-2020-NDIR,5,non_evaluated,Non valutati,,,,70,MASAF,2020.0,evaluation_score,,Punteggio finale,0.0,100.0,1247,score_0_100_masaf_2020
