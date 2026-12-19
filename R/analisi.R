@@ -197,7 +197,7 @@ g2 <- ggplot(composizione_base, aes(x = quota, y = factor(ministry_label, levels
   theme(legend.position = "bottom", legend.direction = "vertical")
 ggsave("figure/02_composizione_base.png", g2, width = 8, height = 6, dpi = 300, bg = "white")
 
-# Figura 3: punti di performance contendibili
+# Figura 3: quota di dipendenti al massimo dei punti di performance
 # Ogni fascia di valutazione pubblicata e' gia' tradotta nei punti che il bando le
 # assegna (data/perf_incrocio_bandi.csv). Lavoro escluso: fasce non convertibili.
 fasce_valutazione <- read_csv("data/perf_incrocio_bandi.csv", show_col_types = FALSE) |>
@@ -218,34 +218,17 @@ valutazioni_per_ministero <- valutazioni_per_ministero |>
          ministry_label = reorder(ministry_label, quota_al_massimo))
 write_csv(valutazioni_per_ministero, "figure/performance_incrocio_sintesi.csv")
 
-# Contendibilita' della performance: per l'80% dei dipendenti con le valutazioni
-# migliori, quanti punti al massimo li separano dal punteggio pieno. Le fasce sono
-# ordinate dalla migliore; dove la fascia pubblicata e' larga si usa il punteggio
-# piu' basso che il bando le assegna (caso peggiore).
-punti_che_separano <- fasce_valutazione |>
-  arrange(ministry_code, ordine_fascia) |>
-  group_by(ministry_code) |>
-  mutate(quota_cumulata = 100 * cumsum(dipendenti) / sum(dipendenti),
-         quota_precedente = quota_cumulata - 100 * dipendenti / sum(dipendenti)) |>
-  filter(quota_precedente < 80) |>
-  summarise(punti_di_distanza = max(punti_massimi - punti_bando_min))
-
-punti_che_separano <- punti_che_separano |>
-  left_join(valutazioni_per_ministero |> select(ministry_code, ministry_label), by = "ministry_code") |>
-  mutate(ministry_label = reorder(as.character(ministry_label), -punti_di_distanza))
-write_csv(punti_che_separano, "figure/performance_punti_che_separano.csv")
-
-grafico_performance <- ggplot(punti_che_separano, aes(x = punti_di_distanza, y = ministry_label)) +
+grafico_performance <- ggplot(valutazioni_per_ministero, aes(x = quota_al_massimo, y = ministry_label)) +
   geom_col(fill = "#1b4f72") +
-  geom_text(aes(label = format(punti_di_distanza, decimal.mark = ",")), hjust = -0.4, fontface = "bold") +
-  scale_x_continuous(limits = c(0, 40), breaks = seq(0, 40, 10), expand = c(0, 0)) +
-  labs(x = "Punti di distanza dal punteggio pieno", y = NULL) +
+  geom_text(aes(label = etichetta), hjust = 1.1, colour = "white", fontface = "bold") +
+  scale_x_continuous(limits = c(0, 100), labels = \(x) paste0(x, "%"), expand = c(0, 0)) +
+  labs(x = "Dipendenti al massimo dei punti di performance", y = NULL) +
   theme_minimal(base_size = 14) +
   theme(panel.grid.major.y = element_blank(), plot.margin = margin(5, 20, 5, 5))
 
 g3 <- grafico_performance +
-  labs(title = "Quanti punti di performance restano contendibili",
-       subtitle = "80% dei dipendenti con le valutazioni migliori; caso peggiore dove la fascia pubblicata \u00e8 larga. Lavoro escluso")
+  labs(title = "Quanti dipendenti raggiungono il massimo dei punti di performance",
+       subtitle = "Ultima annualit\u00e0 pubblicata, tradotta negli scaglioni del bando. Lavoro escluso: fasce non convertibili")
 ggsave("figure/03_performance_concentrazione.png", g3, width = 10, height = 6.5, dpi = 300, bg = "white")
 
 # Prova di robustezza: la media triennale dei bandi
