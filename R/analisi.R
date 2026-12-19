@@ -29,7 +29,7 @@ procedure_peo <- read_csv("data/peo_procedure.csv", show_col_types = FALSE) |>
          altri_criteri_max = other_ordinary_max,
          diploma_pt = diploma_pts,
          triennale_pt = bachelor_pts,
-         maeci_sterilizzata_pt = sterilized_extra_pts,
+         maeci_neutralizzata_pt = sterilized_extra_pts,
          titoli_max = titles_max)
 archi <- read_csv("data/peo_titoli_archi.csv", show_col_types = FALSE) |>
   filter(!sterilizzato)   # nella rete solo i titoli realmente contendibili
@@ -64,10 +64,10 @@ tpi <- procedure_peo |>
 # obbligatoria al MAECI. Scenario per i funzionari non laureati ancora in
 # servizio (ad esaurimento): il titolo di accesso e' il diploma.
 titoli_contendibili <- procedure_peo |>
-  mutate(quota_contendibile = 100 * (titoli_max - triennale_pt - maeci_sterilizzata_pt) / titoli_max,
-         quota_contendibile_diploma = 100 * (titoli_max - diploma_pt - maeci_sterilizzata_pt) / titoli_max)
+  mutate(quota_contendibile = 100 * (titoli_max - triennale_pt - maeci_neutralizzata_pt) / titoli_max,
+         quota_contendibile_diploma = 100 * (titoli_max - diploma_pt - maeci_neutralizzata_pt) / titoli_max)
 titoli_contendibili |>
-  select(ministry_code, titoli_max, diploma_pt, triennale_pt, maeci_sterilizzata_pt,
+  select(ministry_code, titoli_max, diploma_pt, triennale_pt, maeci_neutralizzata_pt,
          quota_contendibile, quota_contendibile_diploma) |>
   arrange(desc(quota_contendibile)) |>
   print(n = Inf)
@@ -108,9 +108,9 @@ ggsave("figure/01_tpi_dumbbell.png", g1, width = 8, height = 6, dpi = 300, bg = 
 titoli_per_ministero <- titoli_contendibili |>
   transmute(ministry_label = paste0(ministry_label, " (", titoli_max, " pt)"),
             quota_contendibile, quota_contendibile_diploma, titoli_max,
-            `Contendibili (triennale = 0)` = titoli_max - triennale_pt - maeci_sterilizzata_pt,
+            `Contendibili (triennale = 0)` = titoli_max - triennale_pt - maeci_neutralizzata_pt,
             `Contendibili (diploma = 0)` = triennale_pt - diploma_pt,
-            `Assegnati a tutti` = diploma_pt + maeci_sterilizzata_pt) |>
+            `Assegnati a tutti` = diploma_pt + maeci_neutralizzata_pt) |>
   pivot_longer(-c(ministry_label, quota_contendibile, quota_contendibile_diploma, titoli_max),
                names_to = "componente", values_to = "punti") |>
   mutate(quota = 100 * punti / titoli_max,
@@ -153,7 +153,7 @@ ggsave("figure/06_titoli_contendibili.png", g6, width = 8, height = 6, dpi = 300
 composizione_base <- tpi |>
   transmute(ministry_label,
             `Performance (massimo per quasi tutti)` = perf_max,
-            `Titoli già assegnati (triennale, formazione MAECI)` = triennale_pt + maeci_sterilizzata_pt,
+            `Titoli già assegnati (triennale, formazione MAECI)` = triennale_pt + maeci_neutralizzata_pt,
             `Test finale Salute (banca dati pubblica)` = altri_criteri_max,
             `Titoli contendibili` = titoli_contendibili_pt,
             Esperienza = esperienza_max,
