@@ -201,31 +201,34 @@ ggsave("figure/02_composizione_base.png", g2, width = 8, height = 6, dpi = 300, 
 # Pannello destro: come si distribuisce chi NON raggiunge il massimo, per punti
 # persi rispetto al massimo (calcolati sul centro della fascia di punti).
 # Lavoro escluso: le fasce FRD non sono convertibili nei punti del bando.
-inc <- read_csv("data/perf_incrocio_bandi.csv", show_col_types = FALSE)
-inc_fasce <- inc |>
-  filter(!is.na(punti_bando_min)) |>
-  mutate(al_massimo = punti_bando_max == perf_max_voto,
-         punti_persi = perf_max_voto - (punti_bando_min + punti_bando_max) / 2,
-         classe = case_when(al_massimo ~ "massimo",
-                            punti_persi <= 3 ~ "da 1 a 3 punti in meno",
-                            punti_persi <= 10 ~ "da 4 a 10 punti in meno",
-                            TRUE ~ "oltre 10 punti in meno"))
+fasce_valutazione <- read_csv("data/perf_incrocio_bandi.csv", show_col_types = FALSE) |>
+  rename(dipendenti = n, punti_massimi = perf_max_voto) |>
+  filter(!is.na(punti_bando_max)) |>
+  mutate(fascia_al_massimo = punti_bando_max == punti_massimi)
 
-valutazioni_per_ministero <- inc_fasce |>
-  group_by(ministry_code, anno = anno_dati, max_voto = perf_max_voto) |>
-  summarise(n_tot = sum(n), n_top = sum(n[al_massimo]), .groups = "drop") |>
-  mutate(quota_al_massimo = 100 * n_top / n_tot,
-         n_resto = n_tot - n_top,
-         etichetta = paste0(trimws(format(round(quota_al_massimo, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
+valutazioni_per_ministero <- fasce_valutazione |>
+  group_by(ministry_code, anno = anno_dati) |>
+  summarise(quota_al_massimo = 100 * sum(dipendenti[fascia_al_massimo]) / sum(dipendenti),
+            .groups = "drop")
+
+# Per il grafico: numero di chi resta sotto il massimo, etichette, nome del Ministero
+valutazioni_per_ministero <- valutazioni_per_ministero |>
+  left_join(fasce_valutazione |> group_by(ministry_code) |>
+              summarise(n_resto = sum(dipendenti[!fascia_al_massimo])), by = "ministry_code") |>
+  mutate(etichetta = paste0(trimws(format(round(quota_al_massimo, 1), nsmall = 1, decimal.mark = ",")), "%")) |>
   left_join(procedure_peo |> select(ministry_code, ministry_label), by = "ministry_code") |>
   mutate(ministry_label = paste0(ministry_label, " (", anno, ")"),
          ministry_label = reorder(ministry_label, quota_al_massimo))
 write_csv(valutazioni_per_ministero, "figure/performance_incrocio_sintesi.csv")
 
-inc_resto <- inc_fasce |>
-  filter(!al_massimo) |>
+sotto_il_massimo <- fasce_valutazione |>
+  filter(!fascia_al_massimo) |>
+  mutate(punti_persi = punti_massimi - (punti_bando_min + punti_bando_max) / 2,
+         classe = case_when(punti_persi <= 3 ~ "da 1 a 3 punti in meno",
+                            punti_persi <= 10 ~ "da 4 a 10 punti in meno",
+                            TRUE ~ "oltre 10 punti in meno")) |>
   group_by(ministry_code, classe) |>
-  summarise(n = sum(n), .groups = "drop") |>
+  summarise(n = sum(dipendenti), .groups = "drop") |>
   group_by(ministry_code) |>
   mutate(quota_resto = 100 * n / sum(n)) |>
   ungroup() |>
@@ -233,7 +236,7 @@ inc_resto <- inc_fasce |>
   mutate(classe = factor(classe, levels = c("oltre 10 punti in meno", "da 4 a 10 punti in meno",
                                             "da 1 a 3 punti in meno")),
          etichetta = if_else(quota_resto >= 12, paste0(round(quota_resto), "%"), ""))
-write_csv(inc_resto, "figure/performance_sotto_il_massimo.csv")
+write_csv(sotto_il_massimo, "figure/performance_sotto_il_massimo.csv")
 
 grafico_perf <- function(base = 11) {
   p_sx <- ggplot(valutazioni_per_ministero, aes(x = quota_al_massimo, y = ministry_label)) +
@@ -244,7 +247,7 @@ grafico_perf <- function(base = 11) {
     labs(subtitle = "Dipendenti al massimo dei punti", x = NULL, y = NULL) +
     theme_minimal(base_size = base) +
     theme(panel.grid.major.y = element_blank(), plot.margin = margin(5, 30, 5, 5))
-  p_dx <- ggplot(inc_resto, aes(x = quota_resto, y = ministry_label, fill = classe)) +
+  p_dx <- ggplot(sotto_il_massimo, aes(x = quota_resto, y = ministry_label, fill = classe)) +
     geom_col(width = 0.7) +
     geom_text(aes(label = etichetta), position = position_stack(vjust = 0.5),
               colour = "white", size = base / 3.6, fontface = "bold") +
