@@ -221,22 +221,26 @@ valutazioni_per_ministero <- valutazioni_per_ministero |>
          ministry_label = reorder(ministry_label, quota_al_massimo))
 write_csv(valutazioni_per_ministero, "figure/performance_incrocio_sintesi.csv")
 
-sotto_il_massimo <- fasce_valutazione |>
-  filter(!fascia_al_massimo) |>
-  mutate(punti_persi = punti_massimi - (punti_bando_min + punti_bando_max) / 2,
-         classe = case_when(punti_persi <= 3 ~ "da 1 a 3 punti in meno",
-                            punti_persi <= 10 ~ "da 4 a 10 punti in meno",
-                            TRUE ~ "oltre 10 punti in meno")) |>
-  group_by(ministry_code, classe) |>
-  summarise(n = sum(dipendenti), .groups = "drop") |>
+# Incrocio: ogni fascia pubblicata, con la quota di dipendenti e i punti che il bando le da'
+incrocio_fasce_punti <- fasce_valutazione |>
   group_by(ministry_code) |>
-  mutate(quota_resto = 100 * n / sum(n)) |>
+  mutate(quota_dipendenti = 100 * dipendenti / sum(dipendenti)) |>
   ungroup() |>
-  left_join(valutazioni_per_ministero |> select(ministry_code, ministry_label), by = "ministry_code") |>
-  mutate(classe = factor(classe, levels = c("oltre 10 punti in meno", "da 4 a 10 punti in meno",
-                                            "da 1 a 3 punti in meno")),
-         etichetta = if_else(quota_resto >= 12, paste0(round(quota_resto), "%"), ""))
-write_csv(sotto_il_massimo, "figure/performance_sotto_il_massimo.csv")
+  mutate(punti_persi = punti_massimi - (punti_bando_min + punti_bando_max) / 2,
+         classe = case_when(fascia_al_massimo ~ "comprende il massimo",
+                            punti_persi <= 3 ~ "da 1 a 3 punti in meno",
+                            punti_persi <= 10 ~ "da 4 a 10 punti in meno",
+                            TRUE ~ "oltre 10 punti in meno"),
+         classe = factor(classe, levels = c("comprende il massimo", "da 1 a 3 punti in meno",
+                                            "da 4 a 10 punti in meno", "oltre 10 punti in meno")),
+         punti_bando = if_else(punti_bando_min == punti_bando_max,
+                               format(punti_bando_max, decimal.mark = ",", drop0trailing = TRUE),
+                               paste0(format(punti_bando_min, decimal.mark = ",", drop0trailing = TRUE), "\u2013",
+                                      format(punti_bando_max, decimal.mark = ",", drop0trailing = TRUE))),
+         etichetta = if_else(quota_dipendenti >= 45,
+                             paste0(fascia_osservata, " \u2192 ", punti_bando, "/", punti_massimi), "")) |>
+  left_join(valutazioni_per_ministero |> select(ministry_code, ministry_label), by = "ministry_code")
+write_csv(incrocio_fasce_punti, "figure/performance_incrocio_fasce_punti.csv")
 
 grafico_perf <- function(base = 11) {
   p_sx <- ggplot(valutazioni_per_ministero, aes(x = quota_al_massimo, y = ministry_label)) +
@@ -247,21 +251,20 @@ grafico_perf <- function(base = 11) {
     labs(subtitle = "Dipendenti al massimo dei punti", x = NULL, y = NULL) +
     theme_minimal(base_size = base) +
     theme(panel.grid.major.y = element_blank(), plot.margin = margin(5, 30, 5, 5))
-  p_dx <- ggplot(sotto_il_massimo, aes(x = quota_resto, y = ministry_label, fill = classe)) +
-    geom_col(width = 0.7) +
-    geom_text(aes(label = etichetta), position = position_stack(vjust = 0.5),
-              colour = "white", size = base / 3.6, fontface = "bold") +
-    geom_text(data = valutazioni_per_ministero, aes(x = 101, y = ministry_label, label = paste0("n = ", n_resto)),
-              inherit.aes = FALSE, hjust = 0, size = base / 3.8, colour = "grey35") +
-    scale_fill_manual(values = c("oltre 10 punti in meno" = "#C2414F",
+  p_dx <- ggplot(incrocio_fasce_punti, aes(x = quota_dipendenti, y = ministry_label, fill = classe,
+                                            group = ordine_fascia)) +
+    geom_col(width = 0.7, position = position_stack(reverse = TRUE), colour = "white", linewidth = 0.3) +
+    geom_text(aes(label = etichetta), position = position_stack(vjust = 0.5, reverse = TRUE),
+              colour = "white", size = base / 3.8, fontface = "bold") +
+    scale_fill_manual(values = c("comprende il massimo" = "#1b4f72",
+                                 "da 1 a 3 punti in meno" = "#7FA7CC",
                                  "da 4 a 10 punti in meno" = "#E39B5B",
-                                 "da 1 a 3 punti in meno" = "#7FA7CC"),
-                      breaks = c("da 1 a 3 punti in meno", "da 4 a 10 punti in meno", "oltre 10 punti in meno"),
-                      name = NULL) +
-    scale_x_continuous(limits = c(0, 122), breaks = c(0, 50, 100), expand = c(0, 0),
+                                 "oltre 10 punti in meno" = "#C2414F"),
+                      name = "Punti che il bando d\u00e0 alla fascia") +
+    scale_x_continuous(limits = c(0, 100.5), breaks = c(0, 50, 100), expand = c(0, 0),
                        labels = \(x) paste0(x, "%")) +
     scale_y_discrete(drop = FALSE) +
-    labs(subtitle = "Chi non lo raggiunge: punti persi", x = NULL, y = NULL) +
+    labs(subtitle = "Fasce pubblicate \u2192 punti del bando", x = NULL, y = NULL) +
     theme_minimal(base_size = base) +
     theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
           legend.position = "bottom", legend.direction = "vertical")
